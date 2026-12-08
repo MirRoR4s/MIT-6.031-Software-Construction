@@ -105,6 +105,12 @@
 | test-first debugging | 测试先行调试 |
 | iterative development | 迭代开发 |
 | corner case | 极端情况 |
+| tweet | 推文 |
+| hashtag | 话题标签 |
+| retweet | 转推 |
+| follow / follower | 关注 / 关注者 |
+| social network | 社交网络 |
+| triadic closure | 三元闭包 |
 | static checking | 静态检查 |
 | dynamic checking | 动态检查 |
 | strong typing | 强类型 |
