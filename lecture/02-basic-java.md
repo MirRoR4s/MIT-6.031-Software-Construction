@@ -63,6 +63,8 @@ b *= 3;        // (7)
 
 </details>
 
+---
+
 **修复 bug**
 
 假设我们只想要一个名为 `b` 的变量，选出能修复 bug、让这段代码通过编译的**最小**改动集合：
@@ -82,6 +84,8 @@ b *= 3;        // (7)
 
 </details>
 
+---
+
 **你又是谁？**
 
 如果我们完成了上面要求的所有改动，再把 if-else 中 `else` 子句的函数体注释掉，会发生什么？
@@ -99,6 +103,8 @@ b *= 3;        // (7)
 在运行程序之前，Java 编译器就会报错。`else` 分支的函数体被注释掉后，只有 `if` 分支为 `b` 赋值；而 `a > 10` 为假，`if` 分支实际不会执行。Java 的编译器会发现 `b` 可能尚未初始化就被第 7 行使用，直接拒绝编译（「variable b might not have been initialized」）。
 
 </details>
+
+---
 
 **数字与字符串**
 
@@ -119,6 +125,8 @@ celsius = (fahrenheit - 32) * 5 / 9
 能。`fahrenheit` 是浮点数，Python 3 的 `/` 是真除法，整个表达式按浮点运算，结果正是 100.0，既不会变成 0，也不会向下取整。
 
 </details>
+
+---
 
 **双份「double」（Double shot）**
 
@@ -154,6 +162,8 @@ celsius = (fahrenheit - 32) * 5 / 9
 `??? celsius = (fahrenheit - 32) * (5.0 / 9);`。`(5 / 9)` 是两个 `int` 相除，整数除法得到 0，`celsius` 会永远是 0.0。第一种写法在本例中结果碰巧正确：表达式从左到右求值，左操作数已是 `double`，整个表达式都按浮点运算。但它的正确性依赖求值顺序，读者也容易把它误读成 `(fahrenheit - 32) × (5/9)`；日后一旦调整表达式顺序或改变 `fahrenheit` 的类型，就可能悄悄引入整数除法。写出 `5.0 / 9` 则把「这里要做浮点除法」的意图表达得清清楚楚，既安全又易懂。
 
 </details>
+
+---
 
 **适合打印（Fit to print）**
 
@@ -430,6 +440,8 @@ void f(String s1, String s2, int i1, int i2, char c1, char c2)
 - `i1.equals(i2)`：静态错误。原始类型 `int` 上不能调用方法，编译器报「int 无法解引用」。
 
 </details>
+
+---
 
 **优化掩盖了 bug**
 
@@ -721,6 +733,8 @@ for (int ii = 0; ii < cities.size(); ii++) {
 
 </details>
 
+---
+
 **X 标记之处（X marks the spot）**
 
 Java 的 `Map` 用法和 Python 字典一样。
@@ -889,6 +903,8 @@ TreasureChest result = treasures.putIfAbsent("beach", new TreasureChest(75));
 25 份宝藏。查阅 `Map.putIfAbsent` 的 Javadoc：若键已存在，该方法返回**当前**映射的值，不放入新值。`"beach"` 已映射到含 25 份宝藏的 `TreasureChest`，所以 `result` 就是原来那个箱子，新箱子并没有放入映射。
 
 </details>
+
+---
 
 **且慢！（Avast!）**
 
