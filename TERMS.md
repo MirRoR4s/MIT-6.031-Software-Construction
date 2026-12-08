@@ -100,7 +100,7 @@
 | modified condition/decision coverage (MC/DC) | 修正条件/判定覆盖 |
 | stub | 桩 |
 | mock object | 模拟对象 |
-| test driver (test harness) | 测试驱动器 |
+| test driver (also known as test harness, test runner) | 测试驱动器（test harness 无统一中文译名，亦译「测试用具」「测试装置」「测试线束」） |
 | regression testing | 回归测试 |
 | test-first debugging | 测试先行调试 |
 | iterative development | 迭代开发 |
