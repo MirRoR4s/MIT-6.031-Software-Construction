@@ -1,7 +1,7 @@
 # Table of contents
 
 * [MIT-6.031-Software-Construction](README.md)
-* [lecture](lecture/README.md)
+* [lecture](lecture/00-getting-started.md)
   * [Getting Started: 快速开始](lecture/00-getting-started.md)
   * [Reading 1: 静态检查](lecture/01-static-checking.md)
   * [Reading 2: Java 基础](lecture/02-basic-java.md)
