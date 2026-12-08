@@ -4,3 +4,6 @@
 # skill 安装残留
 .agents/
 skills-lock.json
+
+# macOS 文件
+.DS_Store
