@@ -32,7 +32,7 @@
 
 **共享内存并发模型**指并发模块之间通过读写内存中的共享对象来进行交互。下图A、B是两个并发模块，它们共享橙色的内存空间（两模块都有一个到该空间的引用），而蓝色的内存空间是A、B各自私有的。
 
-![内存模型示意图](images/shared-memory.png)
+![内存模型示意图](assets/020-concurrency/shared-memory.png)
 
 共享内存模型的例子包括：
 
@@ -42,7 +42,7 @@
 
 **消息传递。** 在消息传递模型中，并发模块之间是通过在某种信道上互相发送消息来交互的，到达模块的消息排成队列以待处理。
 
-![消息传递模型示意图](images/message-passing.png)
+![消息传递模型示意图](assets/020-concurrency/message-passing.png)
 
 该模型的例子包括：
 
@@ -263,13 +263,13 @@ new Thread(new Runnable() {
 
 Put the following events in the order that they occur.
 
-![image-20231215092119496](images/image-20231215092119496.png)
+（原笔记此处配图为原站交互式练习截图，见 Reading 20 原文）
 
 #### Processes and threads 1
 
 When you run a Java program (for example, using the Run button in Eclipse), how many processors, processes, and threads are created at first?
 
-![image-20231215092418369](images/image-20231215092418369.png)
+（原笔记此处配图为原站交互式练习截图，见 Reading 20 原文）
 
 ***
 
@@ -294,7 +294,7 @@ public class Moirai {
 }
 ```
 
-![image-20231215092752760](images/image-20231215092752760.png)
+（原笔记此处配图为原站交互式练习截图，见 Reading 20 原文）
 
 ***
 
@@ -318,7 +318,7 @@ public class Parcae {
 }
 ```
 
-![image-20231215093510138](images/image-20231215093510138.png)
+（原笔记此处配图为原站交互式练习截图，见 Reading 20 原文）
 
 ***
 
