@@ -1,5 +1,17 @@
 # [Reading 4: 代码评审](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/)
 
+> 你必须在课前一晚美东时间 22:00 之前完成本篇阅读中的练习。
+
+#### Java Tutor 练习
+
+继续在 Java 上取得进展，完成 Java Tutor 中接下来的三个类别：
+
+![Eclipse 窗口](assets/04-code-review/small-eclipse-window.png)
+
+- ✓ More Primitive Types（更多原始类型）1/1
+- ✓ More Strings（更多字符串）1/1
+- ✓ Variables（变量）1/1
+
 **6.031 中的软件**
 
 | 远离 bug | 易于理解 | 易于变更 |
@@ -109,13 +121,27 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 
 `dayOfYear()` 中有一部分重复是重复出现的值。四月的天数在 `dayOfYear()` 里写了几次？
 
-![image-20231215100431328](images/image-20231215100431328.png)
+<details>
+<summary>答案</summary>
+
+8 次。四月有 30 天，这个 30 作为加数出现在 `month == 5` 到 `month == 12` 的每一个分支里——每往后一个月，就要把四月的天数再写一遍。这就是「重复出现的值」：同一个值被反复手写，而不是存进一个具名常量或数组。
+
+</details>
+
+---
 
 ##### 不要重复自己
 
 重复代码有害的一个原因是：重复代码里的问题必须在多处修复，而不只在一处。假设历法改变，二月真的有 30 天而不是 28 天，这段代码里有几个数字必须修改？
 
-![image-20231215100631277](images/image-20231215100631277.png)
+<details>
+<summary>答案</summary>
+
+10 个。`month == 3` 分支里手工算出的 59（31+28）、`month == 4` 分支里的 90（31+28+31），以及 `month == 5` 到 `month == 12` 每个分支中显式写出的 28（共 8 处），全都编码着二月的天数。历法一变，这 10 个数字都要跟着改，漏掉任何一处都是 bug。
+
+</details>
+
+---
 
 ##### 不要重复自己
 
@@ -123,7 +149,17 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 `int[] monthLengths = new int[] { 31, 28, 31, 30, ..., 31 };`
 用下列哪个代码框架（skeleton）能充分 DRY 这段代码，使 `dayOfMonth+=` 只出现一次？
 
-![image-20231215100915573](images/image-20231215100915573.png)
+- `for (int m = 1; m < month; ++m) { ... }`
+- `switch (month) { case 1: ...; break; case 2: ...; break; ... }`
+- `while (m < month) { ...; m += 1; }`
+- `if (month == 1) { ... } else { ... dayOfYear(month-1, dayOfMonth, year) ... }`
+
+<details>
+<summary>答案</summary>
+
+`for` 循环、`while` 循环和递归的 `if`/`else` 框架都可以。前两者都能写成「遍历 1 到 month-1 的各月，累加 `monthLengths[m]`」，`dayOfMonth+=` 自然只出现一次。递归框架同样可行，例如 `dayOfYear(month, dayOfMonth, year) = dayOfYear(month-1, dayOfMonth, year) + monthLengths[month-1]`，把每月天数加一遍的操作也只写一次。`switch` 框架则做不到：每个 `case` 仍要各写一份代码，重复原样保留。
+
+</details>
 
 ---
 
@@ -151,8 +187,8 @@ public static List<Integer> hailstoneSequence(int n) {
 另一类关键注释标明代码的出处：这段代码是从别处复制或改写而来的。对职业软件开发者来说这一点至关重要；按照 [6.031 协作规范](https://web.mit.edu/6.031/www/sp21/general/collaboration.html)，改写网上找到的代码时也必须注明出处。例如：
 
 ```java
-// read a web page into a string
-// see http://stackoverflow.com/questions/4328711/read-url-to-string-in-few-lines-of-java-code
+// 把一个网页读进字符串
+// 参见 http://stackoverflow.com/questions/4328711/read-url-to-string-in-few-lines-of-java-code
 String mitHomepage = new Scanner(new URL("http://www.mit.edu").openStream(), "UTF-8").useDelimiter("\\A").next();
 ```
 
@@ -161,18 +197,18 @@ String mitHomepage = new Scanner(new URL("http://www.mit.edu").openStream(), "UT
 有些注释很糟糕，也没有必要。例如，把代码逐字直译成英文的注释无助于理解，因为应当假定读者至少懂 Java：
 
 ```java
-while (n != 1) { // test whether n is 1   (don't write comments like this!)
-   ++i; // increment i
-   l.add(n); // add n to l
+while (n != 1) { // 检查 n 是否为 1   （不要写这样的注释！）
+   ++i; // i 自增
+   l.add(n); // 把 n 加入 l
 }
 ```
 
 但晦涩的代码应当加注释：
 
 ```java
-int sum = n*(n+1)/2;  // Gauss's formula for the sum of 1...n
+int sum = n*(n+1)/2;  // 高斯求 1...n 之和的公式
 
-// here we're using the sin x ~= x approximation, which works for very small x
+// 这里用了 sin x ≈ x 的近似，只在 x 很小时成立
 double moonDiameterInMeters = moonDistanceInMeters * apparentAngleInRadians;
 ```
 
@@ -189,10 +225,10 @@ double moonDiameterInMeters = moonDistanceInMeters * apparentAngleInRadians;
  * @param month month of the year, where January=1 and December=12  [C1]
  */
 public static int dayOfYear(int month, int dayOfMonth, int year) {
-    if (month == 2) {      // we're in February  [C2]
-        dayOfMonth += 31;  // add in the days of January that already passed  [C3]
+    if (month == 2) {      // 我们在二月  [C2]
+        dayOfMonth += 31;  // 加上一月已经过去的天数  [C3]
     } else if (month == 3) {
-        dayOfMonth += 59;  // month is 3 here  [C4]
+        dayOfMonth += 59;  // 此处 month 是 3  [C4]
     } else if (month == 4) {
         dayOfMonth += 90;
     }
@@ -200,11 +236,28 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
     } else if (month == 12) {
         dayOfMonth += 31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 31;
     }
-    return dayOfMonth; // the answer  [C5]
+    return dayOfMonth; // 答案  [C5]
 }
 ```
 
-![image-20231215103119598](images/image-20231215103119598.png)
+- C1
+- C2
+- C3
+- C4
+- C5
+
+<details>
+<summary>答案</summary>
+
+有用的注释是 **C1** 和 **C3**。
+
+- **C1** 是规格说明式的 Javadoc：它记录了 `month` 参数的取值约定——一月为 1、十二月为 12。这个假设从代码本身读不出来，正需要注释来补。
+- **C3** 解释了数字 31 的来历：它是「一月已经过去的天数」。把魔法数字和它的含义对应起来，读者才能看懂这行代码在算什么。
+- **C2** 只是把 `month == 2` 复述一遍，懂 Java 的读者不需要这种翻译。
+- **C4** 同样只是复述 `else if (month == 3)`，没有增加任何信息。
+- **C5** 给 `return` 语句贴上「答案」的标签，毫无价值。
+
+</details>
 
 ---
 
@@ -253,9 +306,85 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 
 下面是程序员为表示 2019 年 2 月 9 日而调用 `dayOfYear()` 的几种可能写法。哪些写法有 bug？bug 会导致静态错误、动态错误，还是错误答案？
 
+**1**
+
 ```java
 dayOfYear(2, 9, 2019)
 ```
+
+- 静态错误
+- 动态错误
+- 无错误，但答案错误
+- 没有 bug，答案正确
+
+**2**
+
+```java
+dayOfYear(1, 9, 2019)
+```
+
+- 静态错误
+- 动态错误
+- 无错误，但答案错误
+- 没有 bug，答案正确
+
+**3**
+
+```java
+dayOfYear(9, 2, 2019)
+```
+
+- 静态错误
+- 动态错误
+- 无错误，但答案错误
+- 没有 bug，答案正确
+
+**4**
+
+```java
+dayOfYear("February", 9, 2019)
+```
+
+- 静态错误
+- 动态错误
+- 无错误，但答案错误
+- 没有 bug，答案正确
+
+**5**
+
+```java
+dayOfYear(2019, 2, 9)
+```
+
+- 静态错误
+- 动态错误
+- 无错误，但答案错误
+- 没有 bug，答案正确
+
+**6**
+
+```java
+dayOfYear(2, 2019, 9)
+```
+
+- 静态错误
+- 动态错误
+- 无错误，但答案错误
+- 没有 bug，答案正确
+
+<details>
+<summary>答案</summary>
+
+1. **没有 bug，答案正确**：`month=2`、`dayOfMonth=9`，加上一月的 31 天，返回 40。
+2. **无错误，但答案错误**：`month=1` 落不进任何分支，直接返回 9。程序员想要的可能是「二月从 0 开始计数」的写法，得到的是 1 月 9 日。
+3. **无错误，但答案错误**：这是「日在前、月在后」的欧式写法，`month=9`、`dayOfMonth=2`，返回 245。
+4. **静态错误**：`month` 形参是 `int`，传入 `String` 无法通过编译。
+5. **无错误，但答案错误**：这是「年在前」的写法，`month=2019` 落不进任何分支，返回 2。
+6. **无错误，但答案错误**：月份对了，但 `dayOfMonth=2019`，返回 2019+31=2050。
+
+注意后四种写法都不触发任何静态或动态检查——这正是本节所说「不快速失败」的代价：参数顺序传错时，函数不动声色地给出错误答案。
+
+</details>
 
 ---
 
@@ -269,7 +398,9 @@ public static int dayOfYear(String month, int dayOfMonth, int year) {
 }
 ```
 
-不能更快失败，更快失败（静态错误），更快失败（动态错误）
+- 不能更快失败
+- 更快失败（静态错误）
+- 更快失败（动态错误）
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -280,7 +411,9 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-不能更快失败，更快失败（静态错误），更快失败（动态错误）
+- 不能更快失败
+- 更快失败（静态错误）
+- 更快失败（动态错误）
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -291,7 +424,9 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-不能更快失败，更快失败（静态错误），更快失败（动态错误）
+- 不能更快失败
+- 更快失败（静态错误）
+- 更快失败（动态错误）
 
 ```java
 public enum Month { JANUARY, FEBRUARY, MARCH, ..., DECEMBER };
@@ -300,7 +435,9 @@ public static int dayOfYear(Month month, int dayOfMonth, int year) {
 }
 ```
 
-不能更快失败，更快失败（静态错误），更快失败（动态错误）
+- 不能更快失败
+- 更快失败（静态错误）
+- 更快失败（动态错误）
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -317,6 +454,23 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
     }
 }
 ```
+
+- 不能更快失败
+- 更快失败（静态错误）
+- 更快失败（动态错误）
+
+<details>
+<summary>答案</summary>
+
+按代码块顺序：
+
+1. **更快失败（静态错误）**。参数顺序传错时（例如日、月颠倒或年放在最前），第一个实参是 `int`，而形参要求 `String`，编译器直接拒绝。
+2. **不能更快失败**。越界时只是悄悄返回 -1，并没有失败。调用方拿到一个哨兵值继续往下算，bug 依旧被掩盖——这正是「返回错误答案」的另一种形式。
+3. **更快失败（动态错误）**。月份越界立刻抛出 `IllegalArgumentException`，问题在离原因最近的地方暴露。
+4. **更快失败（静态错误）**。任何把 `int` 传给 `Month` 形参的错误顺序调用都无法通过编译，何况枚举本身还保证了月份值合法。
+5. **更快失败（动态错误）**。与第 3 种同理：落进最后的 `else` 就抛异常，而不是返回错误答案。
+
+</details>
 
 ### 避免魔法数字
 
@@ -348,7 +502,19 @@ if (month == 2) { ... }
 
 一个正常的程序员对魔法数字 2 的含义，可能做何合理假设？
 
-![image-20231215112143458](images/image-20231215112143458.png)
+- 2 可能表示一月
+- 2 可能表示二月
+- 2 可能表示三月
+- 2 可能表示公元 2 年
+
+<details>
+<summary>答案</summary>
+
+「二月」和「三月」都是合理假设。月份从 1 开始计数时，2 是二月；不少日期库（例如 Java 旧的 `Calendar` 类）月份从 0 开始计数，此时 2 是三月。代码本身没有说明采用哪种约定，这正是魔法数字的问题。2 表示一月或公元 2 年则缺乏依据：变量名是 `month`，比较对象自然是月份，而无论哪种计数惯例，2 都不会是一月。
+
+</details>
+
+---
 
 ##### 想当然会怎样（What happens when you assume）
 
@@ -360,7 +526,19 @@ turtle.rotate(3);
 
 只看这一行（不查文档），对数字 3 的含义，你可能做出下列哪些假设？
 
-![image-20231215112301926](images/image-20231215112301926.png)
+- 3 可能表示顺时针 3 度
+- 3 可能表示逆时针 3 度
+- 3 可能表示顺时针 3 弧度
+- 3 可能表示转 3 整圈
+
+<details>
+<summary>答案</summary>
+
+前三个都可能。角度的单位（度还是弧度）和旋转的方向（顺时针还是逆时针）都没有写出来，任何一种组合都是说得通的猜测——这正是这个魔法数字危险的地方。「转 3 整圈」不太可能是合理假设：海龟转 3 整圈等于回到原方向，一个以整圈为单位的 `rotate` 接口几乎没有意义。这也说明为什么应写成 `turn(THREE_DEGREES_CLOCKWISE)` 这样的具名常量或方法。
+
+</details>
+
+---
 
 ##### 用名字代替数字
 
@@ -377,9 +555,79 @@ for (int i = 0; i < 5; ++i) {
 
 对下列每种改写，判断它改进了 SFB、ETU、RFC 中的哪几项，还是都没有改进。
 
-![image-20231215112851837](images/image-20231215112851837.png)
+**1**
 
-![image-20231215114436684](images/image-20231215114436684.png)
+```java
+final int five = 5;
+final int thirtySix = 36;
+final int seventyTwo = 72;
+for (int i = 0; i < five; ++i) {
+    turtle.forward(thirtySix);
+    turtle.turn(seventyTwo);
+}
+```
+
+- 没有改进（甚至更糟）
+- 更远离 bug
+- 更易于理解
+- 更易于变更
+
+**2**
+
+```java
+int[] numbers = new int[] { 5, 36, 72 };
+for (int i = 0; i < numbers[0]; ++i) {
+    turtle.forward(numbers[1]);
+    turtle.turn(numbers[2]);
+}
+```
+
+- 没有改进（甚至更糟）
+- 更远离 bug
+- 更易于理解
+- 更易于变更
+
+**3**
+
+```java
+int x = 5;
+for (int i = 0; i < x; ++i) {
+    turtle.forward(36);
+    turtle.turn(360.0 / x);
+}
+```
+
+- 没有改进（甚至更糟）
+- 更远离 bug
+- 更易于理解
+- 更易于变更
+
+**4**
+
+```java
+final double oneRevolution = 360.0;
+final int numSides = 5;
+final int sideLength = 36;
+for (int i = 0; i < numSides; ++i) {
+    turtle.forward(sideLength);
+    turtle.turn(oneRevolution / numSides);
+}
+```
+
+- 没有改进（甚至更糟）
+- 更远离 bug
+- 更易于理解
+- 更易于变更
+
+<details>
+<summary>答案</summary>
+
+1. **没有改进（甚至更糟）**。`five`、`thirtySix`、`seventyTwo` 只是把数字拼成单词，没有说出它们的含义；换成六边形时仍要同时改名字和数值，反而多了几行噪音。
+2. **没有改进（甚至更糟）**。把三个互不相关的数字塞进一个数组，再用 `numbers[0]`、`numbers[1]`、`numbers[2]` 取值——魔法数字变成了魔法下标，可读性更差，改起来也没省事。
+3. **更远离 bug、更易于变更，但没有更易于理解**。转角改成 `360.0 / x` 之后，边数与转角的对应关系由代码自己维护：把 `x` 改成 6，转角自动变成 60 度，不会出现「改了边数忘了改转角」的 bug。但 `x` 这个名字什么也没说，`36` 也还是魔法数字，理解上没有获益。
+4. **三项全部改进**。`numSides`、`sideLength`、`oneRevolution` 说出每个数字的含义（易于理解），转角由 `oneRevolution / numSides` 算出，边数与转角不会再脱节（远离 bug），画别的正多边形只需改 `numSides` 和 `sideLength`（易于变更）。
+
+</details>
 
 ---
 
@@ -387,7 +635,18 @@ for (int i = 0; i < 5; ++i) {
 
 下列哪几行代码中的 `0` 是魔法数字？
 
-![image-20231215113017350](images/image-20231215113017350.png)
+- `for (int i = 0; i < total; ++i) { ... }`
+- `if (date.getMonth() == 0) { ... }`
+- `if (list.size() == 0) { ... }`
+- `int count = 0;`
+- `setSortingAlgorithm(0);`
+
+<details>
+<summary>答案</summary>
+
+第 2 行和第 5 行的 `0` 是魔法数字。`date.getMonth() == 0` 里的 0 实际指一月，读者必须先知道这个库的月份从 0 计数才能看懂——应写成具名常量或直接用库提供的 `JANUARY`。`setSortingAlgorithm(0)` 里的 0 在选某种排序算法，含义完全无从得知。其余三行的 0 都是惯例用法：循环计数器从 0 起、清零计数变量、`size() == 0` 判断空列表，含义一望即知，不必命名。
+
+</details>
 
 ---
 
@@ -450,6 +709,13 @@ leap(2016)
 6. 程序启动前出错
 7. 程序运行时出错
 
+<details>
+<summary>答案</summary>
+
+选 1：在 R1 行返回 true。`"2016"` 的第 3 个字符是 `'1'`，命中外层条件；第 4 个字符 `'6'` 满足 `charAt(3)=='6'`，于是直接在 R1 行返回 true。碰巧 2016 确实是闰年，这次答对了。
+
+</details>
+
 ---
 
 ##### 模拟执行 2017
@@ -467,6 +733,13 @@ leap(2017)
 5. 在 R5 行返回 false
 6. 程序启动前出错
 7. 程序运行时出错
+
+<details>
+<summary>答案</summary>
+
+选 2：在 R2 行返回 false。`"2017"` 的第 3 个字符同样是 `'1'`，进入内层；但第 4 个字符 `'7'` 既不是 `'2'` 也不是 `'6'`，于是在 R2 行返回 false。2017 年确实不是闰年，这个答案也是对的。
+
+</details>
 
 ---
 
@@ -486,13 +759,18 @@ leap(2050)
 6. 程序启动前出错
 7. 程序运行时出错
 
-> 注意，此时 `leap()` 返回的是错误答案，因为 2050 *不是*闰年。
->
-> 原因在于程序中一个隐蔽的 bug：表达式 `tmp.charAt(2) == 5` 本应是 `tmp.charAt(2) == '5'`。它没有把 2050 的第三个字符与 `'5'` 比较并命中，而是拿这个字符与*整数* `5` 比较。字符的值实际上等价于整数 53（字符 `'5'` 的 Unicode 值），所以比较失败，代码转入另一分支，产生了错误答案。
->
-> 你可能会问，Java 为什么允许字符与整数比较——为什么这不是静态类型错误？确实应该是。如果拿 `String` 与整数比较，Java 确实会报类型错误。但由于历史原因（继承自 C 和 C++ 语言），Java 中的字符是数值类型，与 `int`、`long` 一样，需要时会自动转换为整数。静态类型没有在这里救我们，因为 Java 的类型系统在有些地方很弱，比如这种自动数值转换。
->
-> 这次失败也可以归因于代码缺乏 DRY。它包含 12 处不同的字符比较（对某些 `k` 和 `c` 的 `charAt(k)=='c'`），重复代码这么多，每一处都是潜在的 bug 藏身之处。代码在 2016 年正确，并不能让我们对 2050 年有太多信心，因为这个函数的执行路径实在太多。
+<details>
+<summary>答案</summary>
+
+选 4：在 R4 行返回 true。注意此时 `leap()` 返回的是错误答案，因为 2050 *不是*闰年。
+
+原因在于程序中一个隐蔽的 bug：表达式 `tmp.charAt(2) == 5` 本应是 `tmp.charAt(2) == '5'`。它没有把 2050 的第三个字符与 `'5'` 比较并命中，而是拿这个字符与*整数* `5` 比较。字符的值实际上等价于整数 53（字符 `'5'` 的 Unicode 值），所以比较失败，代码转入另一分支，产生了错误答案。
+
+你可能会问，Java 为什么允许字符与整数比较——为什么这不是静态类型错误？确实应该是。如果拿 `String` 与整数比较，Java 确实会报类型错误。但由于历史原因（继承自 C 和 C++ 语言），Java 中的字符是数值类型，与 `int`、`long` 一样，需要时会自动转换为整数。静态类型没有在这里救我们，因为 Java 的类型系统在有些地方很弱，比如这种自动数值转换。
+
+这次失败也可以归因于代码缺乏 DRY。它包含 12 处不同的字符比较（对某些 `k` 和 `c` 的 `charAt(k)=='c'`），重复代码这么多，每一处都是潜在的 bug 藏身之处。代码在 2016 年正确，并不能让我们对 2050 年有太多信心，因为这个函数的执行路径实在太多。
+
+</details>
 
 ---
 
@@ -512,7 +790,12 @@ leap(10016)
 6. 程序启动前出错
 7. 程序运行时出错
 
-> 这段代码之所以出错，是因为它只对四位数年份有效。它把 10016 当作 1001 年处理。注意，这段代码并不快速失败——遇到意外输入时，它只是给出错误答案。
+<details>
+<summary>答案</summary>
+
+选 5：在 R5 行返回 false。这段代码之所以出错，是因为它只对四位数年份有效。它把 10016 当作 1001 年处理（`charAt(2)`、`charAt(3)` 取到的是字符串中间的两个数字），于是 10016 这个闰年被判成非闰年。注意，这段代码并不快速失败——遇到意外输入时，它只是给出错误答案。
+
+</details>
 
 ---
 
@@ -532,7 +815,12 @@ leap(916)
 6. 程序启动前出错
 7. 程序运行时出错
 
-> 这段代码假设年份恰好有 4 位。当年份不足 4 位时，`tmp.charAt(3)` 试图查看字符串中的第 4 个数字，会以动态错误失败，就像索引越过 Python 字符串末尾会报错一样。
+<details>
+<summary>答案</summary>
+
+选 7：程序运行时出错。这段代码假设年份恰好有 4 位。当年份不足 4 位时，`tmp.charAt(3)` 试图查看字符串中的第 4 个数字，会以动态错误失败（`StringIndexOutOfBoundsException`），就像索引越过 Python 字符串末尾会报错一样。
+
+</details>
 
 ---
 
@@ -540,11 +828,14 @@ leap(916)
 
 这段代码里有多少个魔法数字？若有数字出现多次，每次出现都计入。
 
-24
+<details>
+<summary>答案</summary>
 
-> 每个形如 `tmp.charAt(k) == 'n'` 的表达式都含两个魔法数字：`k` 和 `n`。这样的表达式有 12 个，共 24 个魔法数字。
->
-> 其中一些数字实际上是 `char` 类型而不是 `int` 类型，但常量的类型对魔法数字这个概念并不重要。字符和字符串常量同样可以是魔法数字，理由与数字常量相同：来历不明、在计算中的用途不明，或者隐藏着对其他常量的依赖。
+24 个。每个形如 `tmp.charAt(k) == 'n'` 的表达式都含两个魔法数字：`k` 和 `n`。这样的表达式有 12 个，共 24 个魔法数字。
+
+其中一些数字实际上是 `char` 类型而不是 `int` 类型，但常量的类型对魔法数字这个概念并不重要。字符和字符串常量同样可以是魔法数字，理由与数字常量相同：来历不明、在计算中的用途不明，或者隐藏着对其他常量的依赖。
+
+</details>
 
 ---
 
@@ -558,19 +849,22 @@ public static boolean isDivisibleBy(int number, int factor) { return number % fa
 
 如果把 `leap()` 重写为使用 `isDivisibleBy(year, ...)`，并正确遵循[**闰年算法**](http://en.wikipedia.org/wiki/Leap_year#Algorithm)，代码里会有多少个魔法数字？
 
-3
+<details>
+<summary>答案</summary>
 
-> 剩下的三个魔法数字是 4、100 和 400。重写后的方法可能如下：
->
-> ```java
-> public static boolean isLeapYear(int year) {
->     if (isDivisibleBy(year, 400)) return true;
->     else if (isDivisibleBy(year, 100)) return false;
->     else return isDivisibleBy(year, 4);
-> }
-> ```
->
-> 从某种意义上说，这些数字确实是**不可再约减的**魔法。它们是人为规定的修正值，最初源于太阳年与太阳日的比值，很难给 4、100、400 起有意义名字。这三个数也不容易从基本原理推导出来，因为它们由标准组织确定，而非由算法得出。只要这三个魔法数字只出现在 `isLeapYear` 内部、在程序其他任何地方都不重复，软件工程师多半会容忍它们。
+3 个：剩下的三个魔法数字是 4、100 和 400。重写后的方法可能如下：
+
+```java
+public static boolean isLeapYear(int year) {
+    if (isDivisibleBy(year, 400)) return true;
+    else if (isDivisibleBy(year, 100)) return false;
+    else return isDivisibleBy(year, 4);
+}
+```
+
+从某种意义上说，这些数字确实是**不可再约减的**魔法。它们是人为规定的修正值，最初源于太阳年与太阳日的比值，很难给 4、100、400 起有意义名字。这三个数也不容易从基本原理推导出来，因为它们由标准组织确定，而非由算法得出。只要这三个魔法数字只出现在 `isLeapYear` 内部、在程序其他任何地方都不重复，软件工程师多半会容忍它们。
+
+</details>
 
 ---
 
@@ -581,7 +875,7 @@ public static boolean isDivisibleBy(int number, int factor) { return number % fa
 例如，可以把下面这行
 
 ```java
-int tmp = 86400;  // tmp is the number of seconds in a day (don't do this!)
+int tmp = 86400;  // tmp 是一天中的秒数（不要这样写！）
 ```
 
 改写为：
@@ -632,9 +926,18 @@ public static boolean leap(int y) {
 3. IsLeapYear
 4. is_divisible_by_4
 
-> `IsLeapYear` 在别的编程语言里或许是个好名字，但按 Java 惯例，只有类名才首字母大写。
->
-> `is_divisible_by_4` 不仅违反 Java 惯例（camelCase），而且层次太低，实际上也不准确，因为闰年的计算比能否被 4 整除更复杂。
+<details>
+<summary>答案</summary>
+
+只有 `isLeapYear`。它读起来像一个疑问句，返回值自然就是答案，而且说清了判断的对象是闰年——正文也点过名，`leap` 这个名字本身就在待改之列。
+
+`IsLeapYear` 在别的编程语言里或许是个好名字，但按 Java 惯例，只有类名才首字母大写。
+
+`is_divisible_by_4` 不仅违反 Java 惯例（camelCase），而且层次太低，实际上也不准确，因为闰年的计算比能否被 4 整除更复杂。
+
+</details>
+
+---
 
 ##### 更好的变量名
 
@@ -646,47 +949,70 @@ public static boolean leap(int y) {
 4. secondsPerDay
 5. s
 
-> 在这些选项中，`yearString` 最好。
->
-> `leapYearString` 不准确，因为这个年份未必是闰年，现在就这幺称呼为时过早。
->
-> `temp` 和 tmp 一样糟糕。
->
-> `secondsPerDay` 完全不准确。复制粘贴代码常常产生这种脱离上下文的名字，这也是要避免复制粘贴的又一个理由。
->
-> 当字符串变量真的泛指任意字符串、别无更具体的含义时，`s` 是常见命名。在这里它是个糟糕的选择，因为这个字符串与年份变量相关，含义更具体，理应配上具体的名字。
+<details>
+<summary>答案</summary>
+
+在这些选项中，`yearString` 最好。它说明了值的含义（年份）和类型（字符串），一眼读懂。
+
+`leapYearString` 不准确，因为这个年份未必是闰年，现在就这幺称呼为时过早。
+
+`temp` 和 tmp 一样糟糕。
+
+`secondsPerDay` 完全不准确。复制粘贴代码常常产生这种脱离上下文的名字，这也是要避免复制粘贴的又一个理由。
+
+当字符串变量真的泛指任意字符串、别无更具体的含义时，`s` 是常见命名。在这里它是个糟糕的选择，因为这个字符串与年份变量相关，含义更具体，理应配上具体的名字。
+
+</details>
+
+---
 
 ##### 省掉注释
 
 重命名这个变量，让注释可以完全删掉：
 
 ```java
-int a = 18;  // this variable stores the age when you can first vote
+int a = 18;  // 这个变量保存你第一次可以投票的年龄
 ```
 
 把 `a` 重命名为：
 
 `minimumVotingAge`, `ageCanVote`, `votingAge`, ...
 
-> `age` 不包含注释里的全部信息。`storesTheAgeWhenYouCanFirstVote` 则明显冗长过度。
+<details>
+<summary>答案</summary>
+
+凡是把注释里的信息装进名字的都行，例如 `minimumVotingAge`、`ageCanVote`、`votingAge`。
+
+`age` 不包含注释里的全部信息（没有说明是「可以投票」的年龄）。`storesTheAgeWhenYouCanFirstVote` 则明显冗长过度。
+
+</details>
+
+---
 
 ##### 类型
 
 好名字暗示着自己的类型——能表示哪类值。下列哪些名字向读者传达了类型信息？
 
 1. b
-2. **bookTitle**
-3. **date**
-4. **getAge()**
+2. bookTitle
+3. date
+4. getAge()
 5. previous
 6. tmp
-7. **widthInPixels**
+7. widthInPixels
 
-> 脱离上下文后，`b` 和 `previous` 传达不了任何信息，`tmp` 是这条准则的著名反面典型。其余名字都约束了可能的取值，尽管未必明确说明类型，比如 `widthInPixels` 是 `int` 还是 `float`。
->
-> 用暗示类型的名字，对 Python、JavaScript 这类动态类型语言的可读性尤其有帮助，因为它们的变量声明没有静态类型。
->
-> 把这个思路推向极端的编程实践是[匈牙利命名法](https://en.wikipedia.org/wiki/Hungarian_notation)（Hungarian notation）：它把类型编码进高度缩写的前缀，例如用 `arru8NumberList` 表示 8 位无符号整数数组，可读性代价很大。
+<details>
+<summary>答案</summary>
+
+`bookTitle`、`date`、`getAge()`、`widthInPixels` 传达了类型信息。
+
+脱离上下文后，`b` 和 `previous` 传达不了任何信息，`tmp` 是这条准则的著名反面典型。其余名字都约束了可能的取值，尽管未必明确说明类型，比如 `widthInPixels` 是 `int` 还是 `float`。
+
+用暗示类型的名字，对 Python、JavaScript 这类动态类型语言的可读性尤其有帮助，因为它们的变量声明没有静态类型。
+
+把这个思路推向极端的编程实践是[匈牙利命名法](https://en.wikipedia.org/wiki/Hungarian_notation)（Hungarian notation）：它把类型编码进高度缩写的前缀，例如用 `arru8NumberList` 表示 8 位无符号整数数组，可读性代价很大。
+
+</details>
 
 ### 用空白帮助读者
 
@@ -739,7 +1065,76 @@ public static void countLongWords(String text) {
 
 #### 阅读练习
 
+##### 找出全局变量
+
+在上面的坏味道示例 #3 中，下列哪些是全局变量？
+
+- `countLongWords`
+- `n`
+- `LONG_WORD_LENGTH`
+- `longestWord`
+- `text`
+- `word`
+- `words`
+
+<details>
+<summary>答案</summary>
+
+`LONG_WORD_LENGTH` 和 `longestWord`。二者都声明为 `public static`，程序里任何代码都能读、都能改——这正是全局变量的定义。`countLongWords` 是方法；`text` 是它的参数；`n`、`words`、`word` 都是方法内局部变量，只在 `countLongWords` 执行期间存在。
+
+</details>
+
 ---
+
+##### final 的效果
+
+把变量变成常量（加上 `final` 关键字）可以消除全局变量的风险。对下列每个变量，加上 `final` 之后会怎样？注意它在坏味道示例 #3 中的用法。
+
+`n`：
+
+- 变成常量
+- 没有变成常量
+- 程序启动前出错
+- 程序运行时出错
+
+`LONG_WORD_LENGTH`：
+
+- 变成常量
+- 没有变成常量
+- 程序启动前出错
+- 程序运行时出错
+
+`longestWord`：
+
+- 变成常量
+- 没有变成常量
+- 程序启动前出错
+- 程序运行时出错
+
+`word`：
+
+- 变成常量
+- 没有变成常量
+- 程序启动前出错
+- 程序运行时出错
+
+`words`：
+
+- 变成常量
+- 没有变成常量
+- 程序启动前出错
+- 程序运行时出错
+
+<details>
+<summary>答案</summary>
+
+- `n`：**程序启动前出错**。它在循环里被 `++n` 重新赋值，声明为 `final` 后编译器会静态地拒绝这份代码。
+- `LONG_WORD_LENGTH`：**变成常量**。它在整个示例中只被读取，从未重新赋值。
+- `longestWord`：**程序启动前出错**。它在方法里被赋值两次（`longestWord = ""` 和 `longestWord = word`），`public static final` 变量不允许这样的赋值，编译无法通过。
+- `word`：**变成常量**。Java 允许把增强 `for` 循环的循环变量声明为 `final`，每轮迭代都会得到一个新的常量。
+- `words`：**变成常量**。它只在声明时赋值一次，之后只被读取。（注意变成常量的是这个引用，数组内容仍可变。）
+
+</details>
 
 ### 快照图中的各类变量
 
@@ -773,11 +1168,68 @@ class Payment {
 
 在接下来两道练习中，你将构造一幅快照图，展示这个程序的状态。
 
----
-
 #### 阅读练习
 
+##### 画出堆
+
+在下面的输入框里，用 Snapdown 画出含有变量 `p`、`taxRate` 以及它们所指的值的快照图。
+
+打开 *Snapdown help sidebar*（Snapdown 帮助侧栏）可以查看 Snapdown 语法的细节——它是一门用文本画图的小语言。侧栏的前三节——*Primitives*、*Objects* 和 *Fields*——对本题有用。
+
+**点此显示 Snapdown 帮助侧栏**
+
+```
+p -> (TODO)
+taxRate -> "change me! am I even the correct type?"
+```
+
+<details>
+<summary>答案</summary>
+
+```
+p -> (Payment value -> 100)
+taxRate -> 0.05
+```
+
+`p` 指向堆上的一个 `Payment` 对象，其 `value` 字段是 100；`taxRate` 是原始值，不需要放进对象里——直接让变量指向 0.05 即可。注意 `taxRate` 的类型是 `double`，初给的字符串须换成数值。
+
+</details>
+
 ---
+
+##### 画出栈
+
+变量 `p` 是 `main()` 方法中的*局部*变量；变量 `Payment.taxRate` 是 `Payment` 类的*静态*变量。
+
+用栈帧画一幅快照图，展示这两种变量的区别。侧栏中的 *Stack frames* 一节在这里有用。
+
+图中务必用 `Payment.taxRate` 这个标签，标明 `taxRate` 是 `Payment` 类的一部分。
+
+**点此显示 Snapdown 帮助侧栏**
+
+```
+// TODO: main() 方法
+// main() 方法中应含一个名为 p 的变量
+
+p -> (TODO)
+taxRateChangeMyName -> "change me! am I even the correct type?"
+```
+
+<details>
+<summary>答案</summary>
+
+```
+main() {
+  p -> (Payment value -> 100)
+}
+Payment.taxRate -> 0.05
+```
+
+`p` 画在 `main()` 的栈帧里，随方法调用而生灭；`Payment.taxRate` 不属于任何栈帧，画在栈帧之外，从 `Payment` 类加载起就一直存在。这里还把初给的变量名改成了 `Payment.taxRate`，并把值换成了正确类型的 0.05。
+
+（由于 Snapdown 是新工具：原站在题目下方还留了一个反馈框，请读者报告这组练习和 Snapdown 中任何难懂或不直观之处。）
+
+</details>
 
 ### 方法应当返回结果，而不是打印出来
 
@@ -813,9 +1265,14 @@ public static String countLongWords(String text)
 public static List<Integer> countLongWords(String text)
 ```
 
-> 打印到控制台的结果是一个非负整数（`n`），可以用 `int`、`double`、`String` 或单元素整数列表返回。
->
-> 最佳选择是 `int`，因为它与方法能返回的值集合最贴近。其他类型允许过多非法的返回值，不利于远离 bug。
+<details>
+<summary>答案</summary>
+
+有能力返回的是 `int`、`double`、`String` 和 `List<Integer>`：打印到控制台的结果是一个非负整数（`n`），这几种类型都装得下（`List<Integer>` 返回单元素列表）。
+
+最佳选择是 `int`，因为它与方法能返回的值集合最贴近。其他类型允许过多非法的返回值，不利于远离 bug。
+
+</details>
 
 ---
 
@@ -843,11 +1300,18 @@ public static List<String> countLongWords(String text)
 public static Pair<Integer,String> countLongWords(String text)
 ```
 
-> 返回 `String` 理论上也可行，比如返回 `n + "," + longestWord`。但这是个糟糕的选择，因为它得不到静态检查的好处。调用者可能误把返回值当作 `longestWord` 来用（没有先拆出并去掉 `n`），Java 编译器却不会提示调用者做错了。
->
-> 双元素 `List<String>` 稍好，一个元素放 `n`（转成 `String`），另一个放 `longestWord`。但静态检查依然薄弱：调用者可能搞混两者的顺序，Java 编译器不会报错。
->
-> `Pair<Integer,String>` 的思路对静态检查最好。返回值的两个部分清晰分离、类型明确，一个是整数，一个是字符串。遗憾的是，Java 没有内置的 `Pair` 类型，不过[一些第三方库](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/tuple/Pair.html)提供了它，需要时自己写一个也很容易。
+<details>
+<summary>答案</summary>
+
+有能力返回两个结果的是 `String`、`List<String>` 和 `Pair<Integer,String>`（`void` 和 `int` 只能带回一个值）。
+
+返回 `String` 理论上也可行，比如返回 `n + "," + longestWord`。但这是个糟糕的选择，因为它得不到静态检查的好处。调用者可能误把返回值当作 `longestWord` 来用（没有先拆出并去掉 `n`），Java 编译器却不会提示调用者做错了。
+
+双元素 `List<String>` 稍好，一个元素放 `n`（转成 `String`），另一个放 `longestWord`。但静态检查依然薄弱：调用者可能搞混两者的顺序，Java 编译器不会报错。
+
+`Pair<Integer,String>` 是最佳选择，它的思路对静态检查最好。返回值的两个部分清晰分离、类型明确，一个是整数，一个是字符串。遗憾的是，Java 没有内置的 `Pair` 类型，不过[一些第三方库](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/tuple/Pair.html)提供了它，需要时自己写一个也很容易。
+
+</details>
 
 ---
 
@@ -901,22 +1365,21 @@ public static Pair<Integer,String> countLongWords(String text)
 }
 ```
 
+- A
+- B
+- C
+- D
+- E
+- F
 
-A
+<details>
+<summary>答案</summary>
 
-B
+选 B。特殊情况代码漏掉了清空全局变量 `longestWord` 这一步，而其他结果为 `0` 的情形都会执行 B 行清空它。这种行为的古怪差异，很容易给依赖此方法的代码带来意想不到的 bug。
 
-C
+注意，最好的修复办法*不是*把 `longestWord = ""` 复制进特殊情况的 `if` 语句，而是把特殊情况整个删掉。
 
-D
-
-E
-
-F
-
-> 特殊情况代码漏掉了清空全局变量 `longestWord` 这一步，而其他结果为 `0` 的情形都会清空它。这种行为的古怪差异，很容易给依赖此方法的代码带来意想不到的 bug。
->
-> 注意，最好的修复办法*不是*把 `longestWord = ""` 复制进特殊情况的 `if` 语句，而是把特殊情况整个删掉。
+</details>
 
 ---
 
@@ -943,3 +1406,58 @@ F
 
 有强有力证据支持的软件开发实践不止代码评审一种，另一项是：[睡觉](https://increment.com/teams/the-epistemology-of-software-quality/)。
 
+### 就阅读内容提问
+
+对这篇阅读、或其中某道阅读练习有疑问？把问题发到 Piazza，并附上一个能直接跳转到你所指内容的链接。取得这种链接的办法：把鼠标光标移进页面左侧的空白处，你想引用的段落或练习旁边会出现一个 `#` 链接；点一下这个 `#`，浏览器地址栏里就是你要的链接。
+
+#### 阅读练习
+
+##### 每个问题都是好问题
+
+在本篇阅读中找到定义 *camelCase* 的那个段落，取得直通该段落的链接，粘贴到这里：
+
+<details>
+<summary>答案</summary>
+
+定义 camelCase 的段落在「起好名字」一节（「遵循语言的词汇命名约定……」）。点击该段落旁的 `#` 链接后，地址栏会显示：
+
+`https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#@follow_lexical_naming`
+
+</details>
+
+---
+
+##### 加入讨论（Jumping in）
+
+找到直通本题的链接，粘贴到这里：
+
+<details>
+<summary>答案</summary>
+
+本题本身的跳转链接是：
+
+`https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#@ex-summary-jumping_in`
+
+同样是通过左侧空白处的 `#` 链接取得——每道练习的标题旁都有自己的 `#`。
+
+</details>
+
+---
+
+## 记得完成练习
+
+读到这里，你应该已经完成了上面的全部阅读练习。
+
+完成阅读练习，能帮助你应对每次课堂开始时的 nanoquiz（课堂小测验），而且练习须在课前一晚美东时间 22:00 前提交。
+
+读到这里，你还应已完成 Java Tutor 中的这些级别：
+
+![Eclipse 窗口](assets/04-code-review/small-eclipse-window.png)
+
+- ✓ More Primitive Types（更多原始类型）1/1
+- ✓ More Strings（更多字符串）1/1
+- ✓ Variables（变量）1/1
+
+## 更多练习
+
+如果想就本篇阅读涵盖的概念做更多练习，可以访问[题库](https://qable.mit.edu:8001/practice.html#Code%20Review)。题库中的题目由往届学生和教师编写，仅供复习使用——做题不会影响你的课程成绩。

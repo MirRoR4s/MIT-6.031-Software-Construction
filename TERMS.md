@@ -124,6 +124,7 @@
 | deterministic | 确定性的 |
 | nondeterministic | 非确定性的 |
 | underdetermined | 欠定的 |
+| vacuous truth | 空真 |
 | incomparable | 不可比 |
 | declarative specification | 声明式规格说明 |
 | operational specification | 操作式规格说明 |
