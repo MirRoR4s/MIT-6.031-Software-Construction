@@ -619,9 +619,7 @@ BigInteger ab = a.multiply(b); // 结果应为 190 亿
 //   b is large negative integer
 ```
 
-我们仍然希望每个子域都有测试用例覆盖，但现在一个测试用例可以覆盖来自不同分区的多个子域，测试套件因此更高效。如右图所示，只需 6 个测试用例就能完全覆盖这两个分区。
-
-![partitioning multiply() on the signs of a and b](assets/03-testing/multiply-sign-partition.png)
+我们仍然希望每个子域都有测试用例覆盖，但现在一个测试用例可以覆盖来自不同分区的多个子域，测试套件因此更高效。上方分区图中的 6 个圆点就是这样一组测试用例：每行、每列各一个，因此 6 个用例就能同时完全覆盖这两个分区。
 
 独立地划分 *a* 和 *b* 有一个风险：你可能不再测试它们之间的相互作用。比如乘法的符号处理是潜在的 bug 来源，而结果的符号同时取决于 *a* 和 *b* 的符号。为此可以再加一个分区来捕捉这种交互：
 
@@ -633,6 +631,8 @@ BigInteger ab = a.multiply(b); // 结果应为 190 亿
 //    a negative and b positive
 //    one or both are 0
 ```
+
+![partitioning multiply() on the signs of a and b](assets/03-testing/multiply-sign-partition.png)
 
 现在有了三个分区，分别有 6 个、6 个和 5 个子域，但覆盖它们并不需要 6 × 6 × 5 个测试用例的笛卡尔积。一个由 6 个精心挑选的测试用例组成的套件，就能覆盖所有三个分区的子域。
 
@@ -674,7 +674,7 @@ BigInteger ab = a.multiply(b); // 结果应为 190 亿
 <details>
 <summary>答案</summary>
 
-选后三项：`0, positive, negative`、`1, !=1`、`small, large`。三者都是合法分区：{0}/{正}/{负} 覆盖了所有取值并顺带覆盖边界 0；{1}/{≠1} 同样完整覆盖并覆盖边界 1；{小}/{大} 按「能否装进 long」一分为二，也完整覆盖。三者合起来恰好还原了原分区混合的三个关注点。其余选项都不完整：`0, 1`、`0`、`1` 各自只列出单点，漏掉其余所有取值；`positive, negative` 则漏掉了 0。
+选 `0, positive, negative`、`1, !=1`、`small, large` 三项。三者都是合法分区：{0}/{正}/{负} 覆盖了所有取值并顺带覆盖边界 0；{1}/{≠1} 同样完整覆盖并覆盖边界 1；{小}/{大} 按「能否装进 long」一分为二，也完整覆盖。三者合起来恰好还原了原分区混合的三个关注点。其余选项都不完整：`0, 1`、`0`、`1` 各自只列出单点，漏掉其余所有取值；`positive, negative` 则漏掉了 0。
 
 </details>
 
