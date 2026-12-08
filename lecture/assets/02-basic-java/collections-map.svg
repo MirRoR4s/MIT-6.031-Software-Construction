@@ -1,0 +1,109 @@
+<?xml-stylesheet href="../../../web/svg-style.css" type="text/css"?>
+    <svg width="549.734375" height="259.35625" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:se="http://svg-edit.googlecode.com" preserveAspectRatio="xMinYMin meet">
+        <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+                <path d="M0,8 L8,4 L0,0"></path>
+            </marker>
+            <filter id="double">
+                <feMorphology in="SourceGraphic" result="Dilated" operator="dilate" radius="1"></feMorphology>
+                <feComposite in="SourceGraphic" in2="Dilated" result="Out" operator="xor"></feComposite>
+            </filter>
+        </defs>
+        <style>
+        g.object &gt;
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        g.array &gt;
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        path.arrow {
+            stroke: black;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        #arrowhead {
+            stroke: black;
+            fill: none;
+            filter: none;
+        }
+
+        g.object.immutable &gt;
+        rect,
+        path.arrow.immutable {
+            filter: url(#double);
+        }
+
+        text {
+            font-family: sans-serif;
+            font-size: 12pt;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+              
+        text.type {
+          font-size: 80%;
+        }
+
+        </style>
+        <g transform="translate(12,208)" class="object">
+            <text class="type" x="43.796875" y="12">String</text>
+            <rect width="87.59375" height="48" rx="20"></rect>
+            <text class="string" x="43.796875" y="30">"Buster"</text>
+        </g>
+        <g transform="translate(119.59375,208)" class="object">
+            <text class="type" x="23.15625" y="12">Turtle</text>
+            <rect width="46.3125" height="24" rx="20"></rect>
+        </g>
+        <g transform="translate(185.90625,208)" class="object">
+            <text class="type" x="64.6875" y="12">String</text>
+            <rect width="129.375" height="48" rx="20"></rect>
+            <text class="string" x="64.6875" y="30">"Buckminster"</text>
+        </g>
+        <g transform="translate(335.28125,208)" class="object">
+            <text class="type" x="23.15625" y="12">Turtle</text>
+            <rect width="46.3125" height="24" rx="20"></rect>
+        </g>
+        <g transform="translate(401.59375,208)" class="object">
+            <text class="type" x="34.9140625" y="12">String</text>
+            <rect width="69.828125" height="48" rx="20"></rect>
+            <text class="string" x="34.9140625" y="30">"Bob"</text>
+        </g>
+        <g transform="translate(491.421875,208)" class="object">
+            <text class="type" x="23.15625" y="12">Turtle</text>
+            <rect width="46.3125" height="24" rx="20"></rect>
+        </g>
+        <g transform="translate(31.296875,56)" class="object">
+            <text class="type" x="99.5" y="12">Map&lt;String, Turtle&gt;</text>
+            <rect width="199" height="54.8" rx="20"></rect>
+            <g transform="translate(12,20)" class="array">
+                <rect width="45" height="24"></rect>
+                <text class="cell" x="12.5" y="12"></text>
+                <text class="cell" x="32.5" y="12"></text>
+                <path class="arrow" d="M 12.5 12 L 12.5 131.35625"></path>
+                <path class="arrow" d="M 32.5 12 L 32.5 29 L 23.5 47.8 L 99.453125 131.35625"></path>
+            </g>
+            <g transform="translate(77,20)" class="array">
+                <rect width="45" height="24"></rect>
+                <text class="cell" x="12.5" y="12"></text>
+                <text class="cell" x="32.5" y="12"></text>
+                <path class="arrow" d="M 12.5 12 L 12.5 47.8 L 142.296875 131.35625"></path>
+                <path class="arrow" d="M 32.5 12 L 32.5 29 L 23.5 47.8 L 250.140625 131.35625"></path>
+            </g>
+            <g transform="translate(142,20)" class="array">
+                <rect width="45" height="24"></rect>
+                <text class="cell" x="12.5" y="12"></text>
+                <text class="cell" x="32.5" y="12"></text>
+                <path class="arrow" d="M 12.5 12 L 12.5 47.8 L 263.2109375 131.35625"></path>
+                <path class="arrow" d="M 32.5 12 L 32.5 29 L 23.5 47.8 L 341.28125 131.35625"></path>
+            </g>
+        </g>
+        <text class="label" x="43.296875" y="24">turtles</text>
+        <path class="arrow mutable _" d="M 43.296875 36 L 43.296875 56"></path>
+    </svg>

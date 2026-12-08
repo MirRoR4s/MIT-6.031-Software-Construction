@@ -1,0 +1,81 @@
+<?xml-stylesheet href="../../../web/svg-style.css" type="text/css"?>
+    <svg width="360.640625" height="219.8703125" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:se="http://svg-edit.googlecode.com" preserveAspectRatio="xMinYMin meet">
+        <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+                <path d="M0,8 L8,4 L0,0"></path>
+            </marker>
+            <filter id="double">
+                <feMorphology in="SourceGraphic" result="Dilated" operator="dilate" radius="1"></feMorphology>
+                <feComposite in="SourceGraphic" in2="Dilated" result="Out" operator="xor"></feComposite>
+            </filter>
+        </defs>
+        <style>
+        g.object &gt;
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        g.array &gt;
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        path.arrow {
+            stroke: black;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        #arrowhead {
+            stroke: black;
+            fill: none;
+            filter: none;
+        }
+
+        g.object.immutable &gt;
+        rect,
+        path.arrow.immutable {
+            filter: url(#double);
+        }
+
+        text {
+            font-family: sans-serif;
+            font-size: 12pt;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        text.type {
+            font-size: 80%;
+        }
+        </style>
+        <g transform="translate(12,159.8703125)" class="object">
+            <text class="type" x="45.5859375" y="12">String</text>
+            <rect width="91.171875" height="48" rx="20"></rect>
+            <text class="string" x="45.5859375" y="30">"Boston"</text>
+        </g>
+        <g transform="translate(123.171875,159.8703125)" class="object">
+            <text class="type" x="46.03125" y="12">String</text>
+            <rect width="92.0625" height="48" rx="20"></rect>
+            <text class="string" x="46.03125" y="30">"Bogotá"</text>
+        </g>
+        <g transform="translate(235.234375,159.8703125)" class="object">
+            <text class="type" x="56.703125" y="12">String</text>
+            <rect width="113.40625" height="48" rx="20"></rect>
+            <text class="string" x="56.703125" y="30">"Barcelona"</text>
+        </g>
+        <g transform="translate(35.5859375,56)" class="object mutable">
+            <text class="type" x="62" y="12">List&lt;String&gt;</text>
+            <rect width="124" height="48" rx="20"></rect>
+            <text class="label" x="22" y="30">0</text>
+            <text class="label" x="62" y="30">1</text>
+            <text class="label" x="102" y="30">2</text>
+            <path class="arrow mutable _" d="M 22 36 L 22 103.87031250000001"></path>
+            <path class="arrow mutable _" d="M 62 36 L 62 53 L 133.6171875 103.87031250000001"></path>
+            <path class="arrow mutable _" d="M 102 36 L 102 53 L 256.3515625 103.87031250000001"></path>
+        </g>
+        <text class="label" x="47.5859375" y="30">cities</text>
+        <path class="arrow mutable _" d="M 47.5859375 36 L 47.5859375 56"></path>
+    </svg>

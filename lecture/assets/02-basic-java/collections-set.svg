@@ -1,0 +1,80 @@
+<?xml-stylesheet href="../../../web/svg-style.css" type="text/css"?>
+    <svg width="255.6875" height="202.084375" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:se="http://svg-edit.googlecode.com" preserveAspectRatio="xMinYMin meet">
+        <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+                <path d="M0,8 L8,4 L0,0"></path>
+            </marker>
+            <filter id="double">
+                <feMorphology in="SourceGraphic" result="Dilated" operator="dilate" radius="1"></feMorphology>
+                <feComposite in="SourceGraphic" in2="Dilated" result="Out" operator="xor"></feComposite>
+            </filter>
+        </defs>
+        <style>
+        g.object &gt;
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        g.array &gt;
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        path.arrow {
+            stroke: black;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        #arrowhead {
+            stroke: black;
+            fill: none;
+            filter: none;
+        }
+
+        g.object.immutable &gt;
+        rect,
+        path.arrow.immutable {
+            filter: url(#double);
+        }
+
+        text {
+            font-family: sans-serif;
+            font-size: 12pt;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+        text.type {
+            font-size: 80%;
+        }
+        </style>
+        <g transform="translate(12,142.084375)" class="object">
+            <text class="type" x="27.7890625" y="12">Integer</text>
+            <rect width="55.578125" height="48" rx="20"></rect>
+            <text class="string" x="27.7890625" y="30">-7</text>
+        </g>
+        <g transform="translate(87.578125,142.084375)" class="object">
+            <text class="type" x="29.578125" y="12">Integer</text>
+            <rect width="59.15625" height="48" rx="20"></rect>
+            <text class="string" x="29.578125" y="30">42</text>
+        </g>
+        <g transform="translate(166.734375,142.084375)" class="object">
+            <text class="type" x="38.4765625" y="12">Integer</text>
+            <rect width="76.953125" height="48" rx="20"></rect>
+            <text class="string" x="38.4765625" y="30">1024</text>
+        </g>
+        <g transform="translate(103.2109375,56)" class="object">
+            <text class="type" x="62" y="12">Set&lt;Integer&gt;</text>
+            <rect width="124" height="44" rx="20"></rect>
+            <text class="label" x="22" y="22"></text>
+            <text class="label" x="62" y="22"></text>
+            <text class="label" x="102" y="22"></text>
+            <path class="arrow _" d="M 22 32 L 22 49 L -63.421875 86.084375"></path>
+            <path class="arrow _" d="M 62 32 L 62 49 L 13.9453125 86.084375"></path>
+            <path class="arrow _" d="M 102 32 L 102 86.084375"></path>
+        </g>
+        <text class="label" x="115.2109375" y="24">numbers</text>
+        <path class="arrow _" d="M 115.2109375 36 L 115.2109375 56"></path>
+    </svg>

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet href="../../../web/svg-snapshot-diagram.css" type="text/css"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="376.82178"
+   height="156.90421"
+   preserveAspectRatio="xMinYMin meet"
+   version="1.1"
+   id="svg260"
+   sodipodi:docname="fields.svg"
+   inkscape:version="1.1-dev (f9311a1, 2019-12-25)">
+  <style
+     id="style224">
+        /* this is a minimal stylesheet that makes the SVG file editable in InkScape;
+           for the full stylesheet, make sure this file contains
+           <?xml-stylesheet href="../../../web/svg-snapshot-diagram.css" type="text/css"?>
+           as the second line
+           (warning: InkScape deletes it!)
+        */
+
+        rect {
+            stroke: black;
+            fill: none;
+        }
+
+        path.arrow {
+            stroke: black;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        #arrowhead {
+            stroke: black;
+            fill: none;
+            filter: none;
+        }
+
+        text {
+            font-family: sans-serif;
+            font-size: 12pt;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        text.type, text.function {
+            font-size: 80%;
+        }
+
+  </style>
+  <metadata
+     id="metadata264">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     fit-margin-left="10"
+     fit-margin-bottom="10"
+     fit-margin-right="10"
+     fit-margin-top="10"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     inkscape:document-rotation="0"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1705"
+     inkscape:window-height="1011"
+     id="namedview262"
+     showgrid="false"
+     inkscape:zoom="3.5352471"
+     inkscape:cx="95.031287"
+     inkscape:cy="64.550817"
+     inkscape:window-x="5"
+     inkscape:window-y="23"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg260" />
+  <defs
+     id="defs222">
+    <marker
+       id="arrowhead"
+       markerWidth="10"
+       markerHeight="8"
+       refX="8"
+       refY="4"
+       orient="auto">
+      <path
+         inkscape:connector-curvature="0"
+         d="M 0,8 8,4 0,0"
+         id="path214" />
+    </marker>
+    <filter
+       id="double">
+      <feMorphology
+         in="SourceGraphic"
+         result="Dilated"
+         operator="dilate"
+         radius="1"
+         id="feMorphology217" />
+      <feComposite
+         in="SourceGraphic"
+         in2="Dilated"
+         result="Out"
+         operator="xor"
+         id="feComposite219" />
+    </filter>
+    <marker
+       id="arrowhead-6"
+       markerWidth="10"
+       markerHeight="8"
+       refX="8"
+       refY="4"
+       orient="auto">
+      <path
+         d="M 0,8 8,4 0,0"
+         id="path214-9"
+         inkscape:connector-curvature="0" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="4"
+       refX="8"
+       markerHeight="8"
+       markerWidth="10"
+       id="arrowhead-6-0">
+      <path
+         inkscape:connector-curvature="0"
+         id="path214-9-8"
+         d="M 0,8 8,4 0,0" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="4"
+       refX="8"
+       markerHeight="8"
+       markerWidth="10"
+       id="arrowhead-6-6">
+      <path
+         inkscape:connector-curvature="0"
+         id="path214-9-83"
+         d="M 0,8 8,4 0,0" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="4"
+       refX="8"
+       markerHeight="8"
+       markerWidth="10"
+       id="arrowhead-6-5">
+      <path
+         inkscape:connector-curvature="0"
+         id="path214-9-3"
+         d="M 0,8 8,4 0,0" />
+    </marker>
+    <marker
+       id="arrowhead-6-5-5"
+       markerWidth="10"
+       markerHeight="8"
+       refX="8"
+       refY="4"
+       orient="auto">
+      <path
+         d="M 0,8 8,4 0,0"
+         id="path214-9-3-7"
+         inkscape:connector-curvature="0" />
+    </marker>
+    <marker
+       id="arrowhead-6-5-4"
+       markerWidth="10"
+       markerHeight="8"
+       refX="8"
+       refY="4"
+       orient="auto">
+      <path
+         d="M 0,8 8,4 0,0"
+         id="path214-9-3-1"
+         inkscape:connector-curvature="0" />
+    </marker>
+    <marker
+       orient="auto"
+       refY="4"
+       refX="8"
+       markerHeight="8"
+       markerWidth="10"
+       id="arrowhead-6-5-5-3">
+      <path
+         inkscape:connector-curvature="0"
+         id="path214-9-3-7-9"
+         d="M 0,8 8,4 0,0" />
+    </marker>
+  </defs>
+  <g
+     transform="translate(140.16669,60.384527)"
+     class="object"
+     id="g234">
+    <text
+       class="type"
+       x="45.585938"
+       y="12"
+       id="text226">Point</text>
+    <rect
+       y="0"
+       x="0"
+       width="91.171875"
+       height="48"
+       rx="20"
+       id="rect228" />
+    <text
+       class="string"
+       x="28.756437"
+       y="33.838306"
+       id="text232">x</text>
+    <text
+       id="text232-6"
+       y="32.925034"
+       x="63.423378"
+       class="string">y</text>
+  </g>
+  <path
+     class="arrow _"
+     d="m 141.68229,20.985972 c 19.79891,8.809242 30.33789,22.550851 38.32739,39.53698"
+     id="path254"
+     inkscape:connector-curvature="0"
+     sodipodi:nodetypes="cc" />
+  <text
+     class="label"
+     x="129.63544"
+     y="18.905899"
+     id="text38">pt</text>
+  <g
+     id="g234-9"
+     class="object"
+     transform="translate(25.15978,61.007018)">
+    <text
+       id="text226-6"
+       y="12"
+       x="45.585938"
+       class="type">Point</text>
+    <rect
+       id="rect228-6"
+       rx="12.583324"
+       height="23.933783"
+       width="57.362263"
+       x="16.314297"
+       y="0.075305767" />
+    <text
+       id="text232-5"
+       y="30"
+       x="45.585938"
+       class="string" />
+  </g>
+  <path
+     sodipodi:nodetypes="cc"
+     inkscape:connector-curvature="0"
+     id="path254-5"
+     d="m 257.26906,18.951168 c 21.49643,12.162759 28.25623,18.038376 38.32738,39.53698"
+     class="arrow _" />
+  <text
+     id="text38-8"
+     y="16.871094"
+     x="245.22221"
+     class="label">pt</text>
+  <path
+     sodipodi:nodetypes="cc"
+     inkscape:connector-curvature="0"
+     id="path254-1"
+     d="m 28.742155,21.608458 c 21.496444,12.162763 28.256232,18.038367 38.327389,39.53698"
+     class="arrow _" />
+  <text
+     id="text38-3"
+     y="19.528385"
+     x="16.695312"
+     class="label">pt</text>
+  <g
+     transform="translate(247.14618,59.196579)"
+     id="g234-4"
+     class="object">
+    <text
+       id="text226-9"
+       y="11.151403"
+       x="60.294952"
+       class="type">Point</text>
+    <rect
+       id="rect228-64"
+       rx="20"
+       height="48.848598"
+       width="119.17558"
+       x="0"
+       y="0" />
+    <text
+       id="text232-7"
+       y="33.838306"
+       x="28.756437"
+       class="string">int x</text>
+    <text
+       class="string"
+       x="84.638306"
+       y="33.490765"
+       id="text232-6-5">int y</text>
+  </g>
+  <path
+     sodipodi:nodetypes="cc"
+     inkscape:connector-curvature="0"
+     id="path254-3"
+     d="m 206.20709,97.860373 c 13.96309,14.583847 10.1989,19.594817 12.30375,31.616737"
+     class="arrow _" />
+  <path
+     class="arrow _"
+     d="M 168.08556,99.580425 C 165.90755,113.46521 150.52707,116.47284 147.5051,131.39552"
+     id="path254-3-1"
+     inkscape:connector-curvature="0"
+     sodipodi:nodetypes="cc" />
+  <text
+     id="text38-1"
+     y="142.29874"
+     x="145.54543"
+     class="label">5</text>
+  <text
+     class="label"
+     x="219.05307"
+     y="139.40442"
+     id="text38-1-6">-3</text>
+  <path
+     class="arrow _"
+     d="m 341.02451,101.27728 c -11.49482,12.88666 -4.79298,18.18048 -4.95106,27.09089"
+     id="path254-3-3"
+     inkscape:connector-curvature="0"
+     sodipodi:nodetypes="cc" />
+  <path
+     sodipodi:nodetypes="cc"
+     inkscape:connector-curvature="0"
+     id="path254-3-1-9"
+     d="m 290.17401,99.885809 c 9.28544,9.915141 -2.00825,13.829981 -5.3057,27.289241"
+     class="arrow _" />
+  <text
+     class="label"
+     x="284.32294"
+     y="136.94681"
+     id="text38-1-9">5</text>
+  <text
+     id="text38-1-6-4"
+     y="138.86121"
+     x="335.48422"
+     class="label">-3</text>
+</svg>
