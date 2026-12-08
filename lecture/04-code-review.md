@@ -1,42 +1,42 @@
 # [Reading 4: 代码评审](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/)
 
-**Software in 6.031**
+**6.031 中的软件**
 
-| Safe from bugs                                   | Easy to understand                                           | Ready for change                                  |
-| :----------------------------------------------- | :----------------------------------------------------------- | :------------------------------------------------ |
-| Correct today and correct in the unknown future. | Communicating clearly with future programmers, including future you. | Designed to accommodate change without rewriting. |
+| 远离 bug | 易于理解 | 易于变更 |
+| :--- | :--- | :--- |
+| 今天正确，在未知的将来也正确。 | 与未来的程序员（包括未来的你）清晰地沟通。 | 设计上能适应变更，无需重写。 |
 
-**Objectives**
+**目标**
 
-In today’s class, we will practice:
+在今天的课程中，我们将练习：
 
-- code review: reading and discussing code written by somebody else
-- general principles of good coding: things you can look for in every code review, regardless of programming language or program purpose
-
----
-
-## Code review（代码审查）
-
-Code review is careful, systematic study of source code by people who are not the original author of the code. It’s analogous to proofreading（校对） a paper.
-
-Code review really has two purposes:
-
-- **Improving the code.** Finding bugs, anticipating possible bugs, checking the clarity（清晰度） of the code, and checking for consistency with the project’s style standards.
-- **Improving the programmer.** Code review is an important way that programmers learn and teach each other, about new language features, changes in the design of the project or its coding standards, and new techniques. In open source projects, particularly, much conversation happens in the context of code reviews.
-
-Code review is widely practiced in open source projects like Apache and [Mozilla](http://blog.humphd.org/vocamus-1569/?p=1569). Code review is also widely practiced in industry. In [Google’s code review process](https://google.github.io/eng-practices/review/), for example, you can’t push any code into the main repository until another engineer has signed off on it in a code review.
-
-Why is code review widely used? There are many ideas out there for software development processes (some with buzzwords like Agile and Scrum). But code review is a practice with good evidence that it actually works. [Hillel Wayne](https://twitter.com/hillelogram/status/1120495752969641986) has collected some of the research highlights（研究亮点）, among them that code review can find 70-90% of software defects, and that overwhelming numbers of software engineers at Google and Microsoft find it valuable and worth doing.
-
-In 6.031, we’ll do code review on problem sets, as described in the [Code Reviewing document](https://web.mit.edu/6.031/www/sp21/general/code-review.html) on the course website.
+- 代码评审：阅读并讨论别人编写的代码
+- 良好编码的通用原则：无论编程语言和程序用途是什么，每次代码评审都值得留意的内容
 
 ---
 
-### Style standards
+## 代码评审
 
-Most companies and large projects have coding style standards（编码风格标准）. These can get pretty detailed, even to the point of specifying whitespace (how deep to indent) and where curly braces and parentheses should go. These kinds of questions often lead to [holy wars](http://www.outpost9.com/reference/jargon/jargon_23.html#TAG897) since they end up being a matter of taste（品味） and style（风格）.
+代码评审是指由并非代码原作者的人，仔细、系统地研读源代码。它类似于给论文做校对。
 
-In 6.031, we have no official style guide. If you are new to Java and want a recommendation, [Google Java Style](http://google.github.io/styleguide/javaguide.html) is widely used and appealing for its readability, particularly rules like these:
+代码评审实际上有两个目的：
+
+- **改进代码。**发现 bug、预见潜在的 bug、检查代码是否清晰，并检查它是否符合项目的风格标准。
+- **提升程序员。**代码评审是程序员相互学习、相互传授的重要途径：新的语言特性、项目设计或编码规范的变更、新的技术，都可以借此交流。在开源项目中尤其如此，许多讨论就发生在代码评审的过程中。
+
+Apache、[Mozilla](http://blog.humphd.org/vocamus-1569/?p=1569) 等开源项目广泛实践代码评审，工业界也是如此。例如，在 [Google 的代码评审流程](https://google.github.io/eng-practices/review/)中，必须先由另一位工程师在代码评审中签字认可，才能把代码推送进主仓库。
+
+代码评审为什么用得这么广？软件开发流程方面的主张很多（有些带着 Agile、Scrum 之类的流行词），但代码评审是有充分证据表明确实有效的实践。[Hillel Wayne](https://twitter.com/hillelogram/status/1120495752969641986) 收集了一些研究亮点：代码评审能发现 70-90% 的软件缺陷；Google 和 Microsoft 的绝大多数软件工程师都认为它有价值、值得做。
+
+在 6.031 中，我们会在问题集里做代码评审，具体见课程网站上的 [Code Reviewing 文档](https://web.mit.edu/6.031/www/sp21/general/code-review.html)。
+
+---
+
+### 风格标准
+
+多数公司和大型项目都有编码风格标准。这些标准可以细致到规定空白（缩进多深）以及花括号、圆括号的位置。这类问题常常引发[圣战](http://www.outpost9.com/reference/jargon/jargon_23.html#TAG897)（holy war），因为它们最终只是品味和风格之争。
+
+6.031 没有官方风格指南。如果你刚学 Java、想要一份参考，[Google Java Style](http://google.github.io/styleguide/javaguide.html) 使用广泛，可读性好，值得借鉴，尤其有如下规则：
 
 ```java
 if (isOdd(n)) {
@@ -44,21 +44,21 @@ if (isOdd(n)) {
 }
 ```
 
-- space after keyword (`if`), but not after function name (`isOdd`)
-- `{` at the end of a line, `}` on a line by itself
-- `{`…`}` around all blocks, even empty or one-statement blocks
+- 关键字（`if`）后留一个空格，函数名（`isOdd`）后不留
+- `{` 放在行尾，`}` 单独占一行
+- 所有代码块都用 `{`…`}` 包起来，即使是空块或只有一条语句的块
 
-Eclipse has an autoformatter (*Source* → *Format*) whose default rules are similar to Google style.
+Eclipse 自带自动格式化工具（*Source* → *Format*），默认规则与 Google 风格相近。
 
-But we won’t dictate where to put your curly braces in this class. That’s a personal decision that each programmer should make. It’s important to be self-consistent（首尾一致的）, however, and it’s *very* important to follow the conventions of the project you’re working on. If you’re the programmer who reformats every module you touch to match your personal style, your teammates will hate you, and rightly so. Be a team player.
+但在这门课上，我们不会规定你的花括号该放哪。这是每个程序员应有的个人决定。不过，保持自身一致很重要，遵循所在项目的约定则*非常*重要。如果你每碰到一个模块，就把它重排成自己的个人风格，队友会恨你，而且恨得有理。要有团队精神。
 
-But there are some rules that are quite sensible（合理的） and target our big three properties, in a stronger way than placing curly braces. The rest of this reading talks about some of these rules, at least the ones that are relevant at this point in the course, where we’re mostly talking about writing basic Java. These are some things you should start to look for when you’re code reviewing other students, and when you’re looking at your own code for improvement. Don’t consider it an exhaustive list of code style guidelines, however. Over the course of the semester, we’ll talk about a lot more things — specifications, abstract data types with representation invariants, concurrency and thread safety — which will then become fodder for code review.
+不过，有些规则相当合理，而且比摆放花括号更直接地指向我们的三大特性。本文余下部分讨论其中一些规则，至少是课程进行到当前阶段还相关的那些——目前我们主要在写基础的 Java。评审其他同学的代码时、检视自己的代码寻求改进时，都应当开始留意这些内容。但这并不是代码风格指南的完整清单。本学期稍后还会讨论更多主题——规格说明、带表示不变量的抽象数据类型、并发与线程安全——它们随后都会成为代码评审的素材。
 
 ---
 
-### Smelly example #1
+### 坏味道示例 #1
 
-Programmers often describe bad code as having a “bad smell” that needs to be removed. "Code hygiene"（代码卫生） is another word for this. Let’s start with some smelly code.
+程序员常说糟糕的代码有一种需要清除的「坏味道」（bad smell）；「代码卫生」（code hygiene）是它的另一种说法。先来看一段有坏味道的代码。
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -89,49 +89,49 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-The next few sections and exercises will pick out the particular smells in this code example.
+接下来几节和几道练习会逐一挑出这个代码示例中的具体坏味道。
 
 ---
 
-### Don’t repeat yourself (DRY)
+### 不要重复自己（DRY）
 
-Duplicated code is a risk to safety. If you have identical or very similar code in two places, then the fundamental risk is that there’s a bug in both copies, and some maintainer fixes the bug in one place but not the other.
+重复的代码危及「远离 bug」这一目标。如果两处存在相同或高度相似的代码，根本的风险是：两份拷贝里有同一个 bug，而维护者只修了其中一处，漏掉了另一处。
 
-Avoid duplication like you’d avoid crossing the street without looking. Copy-and-paste is an enormously tempting（诱人的） programming tool, and you should feel a frisson of danger run down your spine（危险的颤栗顺着你的脊椎流过） every time you use it. The longer the block you’re copying, the riskier it is.
+要像避免不看路就横穿马路那样避免重复。复制粘贴是诱惑极大的编程工具，每次用它，都应该感到一丝危险掠过脊背。复制的代码块越长，风险越大。
 
-[Don’t Repeat Yourself](http://en.wikipedia.org/wiki/Don't_repeat_yourself), or DRY for short, has become a programmer’s mantra（口头禅）.
+[Don't Repeat Yourself](http://en.wikipedia.org/wiki/Don't_repeat_yourself)（不要重复自己），简称 DRY，已成为程序员的信条。
 
-The `dayOfYear` example is full of identical code. How would you DRY it out?
+`dayOfYear` 示例中充满了相同的代码。你会如何用 DRY 原则消除它们？
 
 #### 阅读练习
 
-##### Don't repeat yourself
+##### 不要重复自己
 
-some of the repetition in `dayOfYear()` is repeated valueds. How many times is the number of days in April written in `dayOfYear()`?
+`dayOfYear()` 中有一部分重复是重复出现的值。四月的天数在 `dayOfYear()` 里写了几次？
 
 ![image-20231215100431328](images/image-20231215100431328.png)
 
-##### Don't repeat yourself
+##### 不要重复自己
 
-One reason why repeated code is bad is because a problem in the repeated code has to be fixed in many places, not just one. Suppose our calendar changed so that February really has 30 days instead of 28. How many numbers in this code have to be changed?
+重复代码有害的一个原因是：重复代码里的问题必须在多处修复，而不只在一处。假设历法改变，二月真的有 30 天而不是 28 天，这段代码里有几个数字必须修改？
 
 ![image-20231215100631277](images/image-20231215100631277.png)
 
-##### Don't repeat yourself
+##### 不要重复自己
 
-Another kind of repetition in the code is `dayOfMonth+=`. Assume you have an array:
+代码中的另一类重复是 `dayOfMonth+=`。假设有一个数组：
 `int[] monthLengths = new int[] { 31, 28, 31, 30, ..., 31 };`
-Which of the following code skeletons（代码框架） could be used to DRY the code out enough so that `dayOfMonth+=` appears only once?
+用下列哪个代码框架（skeleton）能充分 DRY 这段代码，使 `dayOfMonth+=` 只出现一次？
 
 ![image-20231215100915573](images/image-20231215100915573.png)
 
 ---
 
-### Comments where needed
+### 在需要处写注释
 
-Good software developers write comments in their code, and do it judiciously（明智而审慎地）. Good comments should make the code easier to understand, safer from bugs (because important assumptions have been documented), and readier for change.
+优秀的软件开发者会在代码中写注释，而且写得明智而克制。好的注释应当让代码更易于理解、更远离 bug（因为重要的假设都记录在案）、也更易于变更。
 
-One kind of crucial comment is a specification, which appears above a method or above a class and documents the behavior of the method or class. In Java, this is conventionally written as a Javadoc comment, meaning that it starts with `/**` and includes `@`-syntax, like `@param` and `@return` for methods. Here’s an example of a spec:
+一类关键的注释是规格说明：它出现在方法或类的上方，记录方法或类的行为。在 Java 中，惯例是写成 Javadoc 注释，即以 `/**` 开头并包含 `@` 语法，例如方法的 `@param` 和 `@return`。下面是一个规格说明的例子：
 
 ```java
 /**
@@ -146,9 +146,9 @@ public static List<Integer> hailstoneSequence(int n) {
 }
 ```
 
-Specifications document assumptions. We’ve already mentioned specs a few times, and there will be much more to say about them in a future reading.
+规格说明记录假设。前面已经几次提到规格说明，后续阅读还会详细讨论。
 
-Another crucial comment is one that specifies the provenance（出处） or source of a piece of code that was copied or adapted from elsewhere. This is vitally important for practicing software developers, and is required by the [6.031 collaboration policy](https://web.mit.edu/6.031/www/sp21/general/collaboration.html) when you adapt code you found on the web. Here is an example:
+另一类关键注释标明代码的出处：这段代码是从别处复制或改写而来的。对职业软件开发者来说这一点至关重要；按照 [6.031 协作规范](https://web.mit.edu/6.031/www/sp21/general/collaboration.html)，改写网上找到的代码时也必须注明出处。例如：
 
 ```java
 // read a web page into a string
@@ -156,9 +156,9 @@ Another crucial comment is one that specifies the provenance（出处） or sour
 String mitHomepage = new Scanner(new URL("http://www.mit.edu").openStream(), "UTF-8").useDelimiter("\\A").next();
 ```
 
-One reason for documenting sources is to avoid violations of copyright. Small snippets of code on Stack Overflow are typically in the public domain, but code copied from other sources may be proprietary（私有的） or covered by other kinds of open source licenses, which are more restrictive. Another reason for documenting sources is that the code can fall out of date; the [Stack Overflow answer](http://stackoverflow.com/questions/4328711/read-url-to-string-in-few-lines-of-java-code) from which this code came has evolved significantly in the years since it was first answered.
+注明出处的原因之一是避免侵犯版权。Stack Overflow 上的小段代码通常属于公有领域，但从其他来源复制的代码可能是专有的，或受制于更严格的其他开源许可证。原因之二是代码会过时：这段代码所出自的 [Stack Overflow 回答](http://stackoverflow.com/questions/4328711/read-url-to-string-in-few-lines-of-java-code)，从首次回答至今已演化了很多。
 
-Some comments are bad and unnecessary. Direct transliterations of code into English, for example, do nothing to improve understanding, because you should assume that your reader at least knows Java:
+有些注释很糟糕，也没有必要。例如，把代码逐字直译成英文的注释无助于理解，因为应当假定读者至少懂 Java：
 
 ```java
 while (n != 1) { // test whether n is 1   (don't write comments like this!)
@@ -167,7 +167,7 @@ while (n != 1) { // test whether n is 1   (don't write comments like this!)
 }
 ```
 
-But obscure（晦涩的） code should get a comment:
+但晦涩的代码应当加注释：
 
 ```java
 int sum = n*(n+1)/2;  // Gauss's formula for the sum of 1...n
@@ -176,13 +176,13 @@ int sum = n*(n+1)/2;  // Gauss's formula for the sum of 1...n
 double moonDiameterInMeters = moonDistanceInMeters * apparentAngleInRadians;
 ```
 
-[The `dayOfYear` code](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#dayOfYear) needs some comments — where would you put them? For example, where would you document whether `month` runs from 0 to 11 or from 1 to 12?
+[`dayOfYear` 代码](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#dayOfYear)需要一些注释——你会加在哪里？例如，`month` 的范围是 0 到 11 还是 1 到 12，你会在哪里说明？
 
 #### 阅读练习
 
-##### Comments where needed
+##### 在需要处写注释
 
-Which comments are useful additions to the code? Consider each comment independently, as if the other comments weren’t there.
+哪些注释是对代码的有用补充？逐条独立考虑每条注释，就当其他注释不存在。
 
 ```java
 /**
@@ -208,17 +208,15 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 
 ---
 
-### Fail fast（快速失败）
+### 快速失败
 
-*Failing fast* means that code should reveal its bugs as early as possible. The earlier a problem is observed (the closer to its cause), the easier it is to find and fix. As we saw in the [first reading](https://web.mit.edu/6.031/www/sp21/classes/01-static-checking/#static_checking_dynamic_checking_no_checking), static checking fails faster than dynamic checking, and dynamic checking fails faster than producing a wrong answer that may corrupt subsequent computation.
+*快速失败*（failing fast）是指代码应当尽早暴露自己的 bug。问题被观察到的时机越早（离原因越近），就越容易找到并修复。正如我们在[第一篇阅读](https://web.mit.edu/6.031/www/sp21/classes/01-static-checking/#static_checking_dynamic_checking_no_checking)中看到的：静态检查失败得比动态检查早，动态检查又早于产生一个可能破坏后续计算的错误答案。
 
-The `dayOfYear` function doesn’t fail fast — if you pass it the arguments in the wrong order, it will quietly return the wrong answer. In fact, the way `dayOfYear` is designed, it’s highly likely that a non-American will pass the arguments in the wrong order! It needs more checking — either static checking or dynamic checking.
+`dayOfYear` 函数不满足快速失败——参数顺序传错时，它会不动声色地返回错误答案。实际上，就 `dayOfYear` 的设计而言，非美国人很可能按错误的顺序传参！它需要更多检查——要么静态检查，要么动态检查。
 
 #### 阅读练习
 
-****
-
-##### Fail Fast
+##### 快速失败
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -249,11 +247,11 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-Suppose the date is February 9, 2019. The correct `dayOfYear()` result for this date is 40, since it’s the fortieth day of the year.
+假设日期是 2019 年 2 月 9 日。这一天 `dayOfYear()` 的正确结果是 40，因为它是当年的第 40 天。
 
-People write dates in various ways, and date libraries can represent dates in various ways. A programmer’s prior experience can easily lead them to make wrong assumptions about the arguments of `dayOfYear()`.
+人们书写日期的方式多种多样，日期库表示日期的方式也各不相同。程序员过往的经验很容易导致对 `dayOfYear()` 的参数做出错误假设。
 
-Here are some ways that a programmer might try to call `dayOfYear()` for February 9, 2019. Which ones are buggy, and does the bug lead to a static error, dynamic error, or wrong answer?
+下面是程序员为表示 2019 年 2 月 9 日而调用 `dayOfYear()` 的几种可能写法。哪些写法有 bug？bug 会导致静态错误、动态错误，还是错误答案？
 
 ```java
 dayOfYear(2, 9, 2019)
@@ -261,9 +259,9 @@ dayOfYear(2, 9, 2019)
 
 ---
 
-##### Fail faster
+##### 更快失败
 
-Which of the following design changes (considered separately) would make the code fail faster if it were called with arguments in the wrong order?
+以下设计改动（各自单独考虑）中，哪些能让代码在参数顺序传错时失败得更快？
 
 ```java
 public static int dayOfYear(String month, int dayOfMonth, int year) {
@@ -271,7 +269,7 @@ public static int dayOfYear(String month, int dayOfMonth, int year) {
 }
 ```
 
-doesn’t fail faster,fails faster – static error,fails faster – dynamic error
+不能更快失败，更快失败（静态错误），更快失败（动态错误）
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -282,7 +280,7 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-doesn’t fail faster,fails faster – static error,fails faster – dynamic error
+不能更快失败，更快失败（静态错误），更快失败（动态错误）
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -293,7 +291,7 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-doesn’t fail faster,fails faster – static error,fails faster – dynamic error
+不能更快失败，更快失败（静态错误），更快失败（动态错误）
 
 ```java
 public enum Month { JANUARY, FEBRUARY, MARCH, ..., DECEMBER };
@@ -302,7 +300,7 @@ public static int dayOfYear(Month month, int dayOfMonth, int year) {
 }
 ```
 
-doesn’t fail faster,fails faster – static error,fails faster – dynamic error
+不能更快失败，更快失败（静态错误），更快失败（动态错误）
 
 ```java
 public static int dayOfYear(int month, int dayOfMonth, int year) {
@@ -320,53 +318,53 @@ public static int dayOfYear(int month, int dayOfMonth, int year) {
 }
 ```
 
-### Avoid magic numbers
+### 避免魔法数字
 
-There’s a computer science joke that the only numbers that computer scientists understand are 0, 1, and sometimes 2.
+计算机科学有个笑话：计算机科学家只认识 0 和 1，偶尔还有 2。
 
-All other constants are called [magic](https://en.wikipedia.org/wiki/Magic_number_(programming)#Unnamed_numerical_constants) because they appear as if out of thin air with no explanation.（因为它们似乎是凭空出现的，没有任何解释。）
+其余常量都被称为[魔法数字](https://en.wikipedia.org/wiki/Magic_number_(programming)#Unnamed_numerical_constants)，因为它们仿佛凭空出现，没有任何解释。
 
-One way to explain a number is with a comment, but a far better way is to declare the number as a named constant with a good, clear name.
+解释一个数字的办法之一是加注释，但远更好的办法是把它声明为具名常量，起一个清晰的好名字。
 
-`dayOfYear` is full of magic numbers, which illustrate some of the reasons they should be avoided:
+`dayOfYear` 中满是魔法数字，正好用来说明应当避免它们的几个理由：
 
-- **A number is less readable than a name.** In `dayOfYear`, the month values 2, …, 12 would be far more readable as `FEBRUARY`, …, `DECEMBER`.
-- **Constants may need to change in the future.** Using a named constant, instead of repeating the literal number in various places, is more ready for change.
-- **Constants may be dependent on other constants.** In `dayOfYear`, the mysterious numbers 59 and 90 are particularly pernicious（有害的） examples. Not only are they uncommented and undocumented, they are actually the result of a *computation done by hand* by the programmer – summing the lengths of certain months. This is less easy to understand, less ready for change, and definitely less safe from bugs. Don’t hardcode numbers that you’ve computed by hand. Use a named constant that visibly computes the relationship in terms of other named constants.
+- **数字不如名字易读。**在 `dayOfYear` 中，月份值 2、…、12 若写成 `FEBRUARY`、…、`DECEMBER`，会易读得多。
+- **常量将来可能需要修改。**用具名常量，而不是在多处重复字面量数字，更易于变更。
+- **常量可能依赖其他常量。**在 `dayOfYear` 中，神秘的 59 和 90 是尤其有害的例子。它们不仅没有注释、没有说明，实际上还是程序员*手工计算*的结果——把某些月份的天数加起来。这更难理解、更难应对变更，也无疑更不远离 bug。不要把手工算出的数字硬编码进代码，而应使用具名常量，让它以其他具名常量明确地算出这种关系。
 
-What about constants that seem constant and eternal, like π, or the total angle of a triangle, or the gravitational constant（引力常数） `G`? Is it necessary to give names to fundamental constants of mathematics and physics that don’t depend on other constants? First, the number itself may be complex to express, so repeating it multiple times is not safe from bugs. Is it easy to tell which is right: `3.14159265358979323846` or `3.1415926538979323846`? Second, even these numbers encode design decisions that might change in the future, such as the number of digits of precision, or the units of measurement. A named constant is more ready for change when those design decisions change.
+那么看似恒定不变的常量呢？比如 π、三角形内角和、引力常数 `G`。不依赖其他常量的数学、物理基本常数，也有必要命名吗？首先，数字本身可能难以精确书写，多处重复并不远离 bug。`3.14159265358979323846` 和 `3.1415926538979323846` 哪个是对的，一眼能看出来吗？其次，即便是这些数字，也编码着将来可能改变的设计决策，比如精度的位数、度量的单位。设计决策一变，具名常量更易于跟着改。
 
-If you have a profusion（大量） of magic numbers in your code, it can be a sign that you need to take a step back and treat those numbers *as data* rather than named constants, and put them into a data structure that allows for simpler code. In `dayOfYear`, the lengths of the months (30, 31, 28, etc.) would be more readable, and far more DRY, if they were instead stored in a data structure like an array, list, or map, e.g. `MONTH_LENGTH[month]`.
+如果代码里出现大量魔法数字，这可能是一个信号：应当退一步，把这些数字当作*数据*而不是具名常量，放进能让代码更简单的数据结构里。对 `dayOfYear` 来说，各月份的天数（30、31、28 等）若改存进数组、列表或映射之类的数据结构，例如 `MONTH_LENGTH[month]`，会更易读，也更符合 DRY。
 
-#### READING EXERCISES
+#### 阅读练习
 
-##### Avoid magic numbers
+##### 避免魔法数字
 
-In the code:
+在下面的代码中：
 
 ```java
 if (month == 2) { ... }
 ```
 
-what might a reasonable programmer plausibly assume about the meaning of the magic number 2?
+一个正常的程序员对魔法数字 2 的含义，可能做何合理假设？
 
 ![image-20231215112143458](images/image-20231215112143458.png)
 
-##### What happens when you assume
+##### 想当然会怎样（What happens when you assume）
 
-Suppose you’re reading some code that uses a turtle graphics library that you don’t know well, and you see the code:
+假设你在读一段代码，它用到了一个你不熟悉的海龟绘图库，看到了这行代码：
 
 ```java
 turtle.rotate(3);
 ```
 
-Just from reading this line (not consulting the documentation), which of the following are likely assumptions you might make about the meaning of the number 3?
+只看这一行（不查文档），对数字 3 的含义，你可能做出下列哪些假设？
 
 ![image-20231215112301926](images/image-20231215112301926.png)
 
-##### Names instead of numbers
+##### 用名字代替数字
 
-Consider this code, which is intended to draw a regular pentagon:
+考虑这段代码，它的本意是画一个正五边形：
 
 ```java
 for (int i = 0; i < 5; ++i) {
@@ -375,9 +373,9 @@ for (int i = 0; i < 5; ++i) {
 }
 ```
 
-The magic numbers in this code cause it to fail all three of our measures of code quality: it’s not safe from bugs (SFB), not easy to understand (ETU) and not ready for change (RFC).
+这段代码里的魔法数字使它三项代码质量标准全部不达标：不远离 bug（SFB）、不易于理解（ETU）、不易于变更（RFC）。
 
-For each of the following rewrites, judge whether it improves SFB, ETU, and/or RFC, or none of the above.
+对下列每种改写，判断它改进了 SFB、ETU、RFC 中的哪几项，还是都没有改进。
 
 ![image-20231215112851837](images/image-20231215112851837.png)
 
@@ -385,23 +383,23 @@ For each of the following rewrites, judge whether it improves SFB, ETU, and/or R
 
 ---
 
-##### Now you see it, now you don't
+##### 时隐时现
 
-In which of the following lines of code is `0` a magic number?
+下列哪几行代码中的 `0` 是魔法数字？
 
 ![image-20231215113017350](images/image-20231215113017350.png)
 
 ---
 
-### One purpose for each variable
+### 每个变量只有一个用途
 
-In the `dayOfYear` example, the parameter `dayOfMonth` is reused to compute a very different value — the return value of the function, which is not the day of the month.
+在 `dayOfYear` 示例中，参数 `dayOfMonth` 被复用来计算一个截然不同的值——函数的返回值，而它并不是月中第几天。
 
-Don’t reuse parameters, and don’t reuse variables. Variables are not a scarce（稀有的） resource in programming. Introduce them freely, give them good names, and just stop using them when you stop needing them. You will confuse your reader if a variable that used to mean one thing suddenly starts meaning something different a few lines down.
+不要复用参数，也不要复用变量。变量在编程中并不稀缺：尽管放心引入，起好名字，不再需要时就不要再用。如果一个变量前几行还表示一个意思，几行之后突然变了含义，读者会被弄糊涂。
 
-Not only is this an ease-of-understanding question（易理解性问题）, but it’s also a safety-from-bugs and ready-for-change question.
+这不仅关乎易于理解，也关乎远离 bug 和易于变更。
 
-Method parameters, in particular, should generally be left unmodified. (This is important for being ready-for-change — in the future, some other part of the method may want to know what the original parameters of the method were, so you shouldn’t blow them away while you’re computing.) It’s a good idea to use `final` for method parameters, and as many other variables as you can. The `final` keyword says that the variable should never be reassigned, and the Java compiler will check it statically. For example:
+方法参数尤其应当保持不被修改。（这对易于变更很重要——将来，方法的其他部分可能需要知道方法最初的参数是什么，所以计算过程中不应把它们覆盖掉。）给方法参数用 `final`，并尽量给其他变量也用上，是个好习惯。`final` 关键字表明该变量绝不应被重新赋值，Java 编译器会静态检查这一点。例如：
 
 ```java
 public static int dayOfYear(final int month, final int dayOfMonth, final int year) {
@@ -411,9 +409,9 @@ public static int dayOfYear(final int month, final int dayOfMonth, final int yea
 
 ---
 
-### Smelly example #2
+### 坏味道示例 #2
 
-There was a **latent**（隐藏的） bug in `dayOfYear`. It didn’t handle **leap years**（闰年） at all. As part of fixing that, suppose we write a leap-year method.
+`dayOfYear` 里有一个**潜在的**（latent）bug：它完全没有处理**闰年**。作为修复的一部分，假设我们写一个判断闰年的方法。
 
 ```java
 public static boolean leap(int y) {
@@ -432,137 +430,137 @@ public static boolean leap(int y) {
 }
 ```
 
-What are the bugs hidden in this code? And what style problems that we’ve already talked about?
+这段代码里藏着哪些 bug？又有哪些我们已讨论过的风格问题？
 
 #### 阅读练习
 
-##### Mental execution 2016
+##### 模拟执行 2016
 
-What happens when you call:
+调用下面的代码会发生什么？
 
 ```java
 leap(2016)
 ```
 
-1. returns true on line R1
-2. returns false on line R2
-3. returns false on line R3
-4. returns true on line R4
-5. returns false on line R5
-6. error before program starts
-7. error while program is running
+1. 在 R1 行返回 true
+2. 在 R2 行返回 false
+3. 在 R3 行返回 false
+4. 在 R4 行返回 true
+5. 在 R5 行返回 false
+6. 程序启动前出错
+7. 程序运行时出错
 
 ---
 
-##### Mental execution 2017
+##### 模拟执行 2017
 
-What happens when you call:
+调用下面的代码会发生什么？
 
 ```
 leap(2017)
 ```
 
-1. returns true on line R1
-2. returns false on line R2
-3. returns false on line R3
-4. returns true on line R4
-5. returns false on line R5
-6. error before program starts
-7. error while program is running
+1. 在 R1 行返回 true
+2. 在 R2 行返回 false
+3. 在 R3 行返回 false
+4. 在 R4 行返回 true
+5. 在 R5 行返回 false
+6. 程序启动前出错
+7. 程序运行时出错
 
 ---
 
-##### Mental execution 2050
+##### 模拟执行 2050
 
-What happens when you call:
+调用下面的代码会发生什么？
 
 ```
 leap(2050)
 ```
 
-1. returns true on line R1
-2. returns false on line R2
-3. returns false on line R3
-4. returns true on line R4 !
-5. returns false on line R5
-6. error before program starts
-7. error while program is running
+1. 在 R1 行返回 true
+2. 在 R2 行返回 false
+3. 在 R3 行返回 false
+4. 在 R4 行返回 true
+5. 在 R5 行返回 false
+6. 程序启动前出错
+7. 程序运行时出错
 
-> Note that `leap()` is returning the wrong answer in this case, because 2050 is *not* a leap year.
+> 注意，此时 `leap()` 返回的是错误答案，因为 2050 *不是*闰年。
 >
-> The reason this happens is a subtle bug in the program: the expression `tmp.charAt(2) == 5`, which should be `tmp.charAt(2) == '5'`. Instead of testing the third character in 2050 against `'5'` and finding a match, it tests the character against the *integer* `5`. Since the character’s value is actually equivalent to the integer 53 (the Unicode value of the character `'5'`), the test fails, and the code goes on to a different part that produces the wrong answer.
+> 原因在于程序中一个隐蔽的 bug：表达式 `tmp.charAt(2) == 5` 本应是 `tmp.charAt(2) == '5'`。它没有把 2050 的第三个字符与 `'5'` 比较并命中，而是拿这个字符与*整数* `5` 比较。字符的值实际上等价于整数 53（字符 `'5'` 的 Unicode 值），所以比较失败，代码转入另一分支，产生了错误答案。
 >
-> You might ask why Java even allows a character to be compared against an integer – why isn’t it a static type error? Indeed, it should be. If you tried to compare a `String` with an integer, Java would indeed produce a type error. But for historical reasons, coming from its legacy in the C and C++ programming languages, characters in Java are numeric types, just like `int` and `long`, and automatically convert to integers when they need to. Static typing didn’t save us here, because Java’s type system is very weak in places, like this automatic numeric type conversion.
+> 你可能会问，Java 为什么允许字符与整数比较——为什么这不是静态类型错误？确实应该是。如果拿 `String` 与整数比较，Java 确实会报类型错误。但由于历史原因（继承自 C 和 C++ 语言），Java 中的字符是数值类型，与 `int`、`long` 一样，需要时会自动转换为整数。静态类型没有在这里救我们，因为 Java 的类型系统在有些地方很弱，比如这种自动数值转换。
 >
-> We can also attribute this failure to the code’s lack of DRYness. It contains twelve different character comparisons (`charAt(k)=='c'` for some `k` and `c`), and all that repetitive code means that each one is a potential place for a bug. Just because the code works for 2016 doesn’t give us much confidence that it will work for 2050, because there are so many different paths through this function.
+> 这次失败也可以归因于代码缺乏 DRY。它包含 12 处不同的字符比较（对某些 `k` 和 `c` 的 `charAt(k)=='c'`），重复代码这么多，每一处都是潜在的 bug 藏身之处。代码在 2016 年正确，并不能让我们对 2050 年有太多信心，因为这个函数的执行路径实在太多。
 
 ---
 
-##### Mental execution 10016
+##### 模拟执行 10016
 
-What happens when you call:
+调用下面的代码会发生什么？
 
 ```
 leap(10016)
 ```
 
-1. returns true on line R1
-2. returns false on line R2
-3. returns false on line R3
-4. returns true on line R4
-5. returns false on line R5
-6. error before program starts
-7. error while program is running
+1. 在 R1 行返回 true
+2. 在 R2 行返回 false
+3. 在 R3 行返回 false
+4. 在 R4 行返回 true
+5. 在 R5 行返回 false
+6. 程序启动前出错
+7. 程序运行时出错
 
-> This code is failing because it only really works on 4-digit years. It treats 10016 like the year 1001. Notice that this code doesn’t fail fast – when given unexpected input, it simply produces the wrong answer.
+> 这段代码之所以出错，是因为它只对四位数年份有效。它把 10016 当作 1001 年处理。注意，这段代码并不快速失败——遇到意外输入时，它只是给出错误答案。
 
 ---
 
-##### Mental execution 916
+##### 模拟执行 916
 
-What happens when you call:
+调用下面的代码会发生什么？
 
 ```
 leap(916)
 ```
 
-1. returns true on line R1
-2. returns false on line R2
-3. returns false on line R3
-4. returns true on line R4
-5. returns false on line R5
-6. error before program starts
-7. error while program is running
+1. 在 R1 行返回 true
+2. 在 R2 行返回 false
+3. 在 R3 行返回 false
+4. 在 R4 行返回 true
+5. 在 R5 行返回 false
+6. 程序启动前出错
+7. 程序运行时出错
 
-> This code is making the assumption that the year has exactly 4 digits. When it has fewer than 4 digits, then `tmp.charAt(3)`, which tries to look at the fourth digit in the string will fail with a dynamic error, in the same way that indexing beyond the end of a Python string would fail with an error.
+> 这段代码假设年份恰好有 4 位。当年份不足 4 位时，`tmp.charAt(3)` 试图查看字符串中的第 4 个数字，会以动态错误失败，就像索引越过 Python 字符串末尾会报错一样。
 
 ---
 
-##### Magic numbers
+##### 魔法数字
 
-How many magic numbers are in this code? Count every occurrence if some appear more than once.
+这段代码里有多少个魔法数字？若有数字出现多次，每次出现都计入。
 
 24
 
-> Every expression of the form `tmp.charAt(k) == 'n'` has two magic numbers in it, `k` and `n`. There are twelve such expressions, so that makes 24 magic numbers.
+> 每个形如 `tmp.charAt(k) == 'n'` 的表达式都含两个魔法数字：`k` 和 `n`。这样的表达式有 12 个，共 24 个魔法数字。
 >
-> Some of these numbers actually have type `char` instead of type `int`, but the type of the constant doesn’t particularly matter to the notion of a magic number. Character and string constants can be magical too, for the same reasons that numeric constants are magical: when their origin is obscure, or when their purpose in the computation is obscure, or when they have hidden dependencies on other constants.
+> 其中一些数字实际上是 `char` 类型而不是 `int` 类型，但常量的类型对魔法数字这个概念并不重要。字符和字符串常量同样可以是魔法数字，理由与数字常量相同：来历不明、在计算中的用途不明，或者隐藏着对其他常量的依赖。
 
 ---
 
-##### DRYing out
+##### DRY 改写
 
-Suppose you wrote the helper function:
+假设你写了这个辅助函数：
 
 ```
 public static boolean isDivisibleBy(int number, int factor) { return number % factor == 0; }
 ```
 
-If `leap()` were rewritten to use `isDivisibleBy(year, ...)`, and to correctly follow the [**leap year algorithm**](http://en.wikipedia.org/wiki/Leap_year#Algorithm), how many magic numbers would be in the code?
+如果把 `leap()` 重写为使用 `isDivisibleBy(year, ...)`，并正确遵循[**闰年算法**](http://en.wikipedia.org/wiki/Leap_year#Algorithm)，代码里会有多少个魔法数字？
 
 3
 
-> The three remaining magic numbers would be 4, 100, and 400. The rewritten method might look like:
+> 剩下的三个魔法数字是 4、100 和 400。重写后的方法可能如下：
 >
 > ```java
 > public static boolean isLeapYear(int year) {
@@ -572,43 +570,43 @@ If `leap()` were rewritten to use `isDivisibleBy(year, ...)`, and to correctly f
 > }
 > ```
 >
-> In a sense（从某种意义上说） these numbers truly are **irreducible**（不能削减的） magic. They are arbitrary corrections, originally based on the ratio of the solar year（太阳年） to the solar day（太阳日）, so it’s hard to give meaningful names to the values 4, 100, and 400. The three numbers are not easy to compute from first principles, either, because they were determined by a standards body, not by an algorithm. As long as these three magic numbers are localized within `isLeapYear`, and not repeated anywhere else in the program, a software engineer would probably tolerate them.
+> 从某种意义上说，这些数字确实是**不可再约减的**魔法。它们是人为规定的修正值，最初源于太阳年与太阳日的比值，很难给 4、100、400 起有意义名字。这三个数也不容易从基本原理推导出来，因为它们由标准组织确定，而非由算法得出。只要这三个魔法数字只出现在 `isLeapYear` 内部、在程序其他任何地方都不重复，软件工程师多半会容忍它们。
 
 ---
 
-### Use good names
+### 起好名字
 
-Good method and variable names are long and self-descriptive. Comments can often be avoided entirely by making the code itself more readable, with better names that describe the methods and variables.
+好的方法名和变量名既长又自描述。用更好的名字描述方法和变量、让代码本身更可读，往往就能完全省去注释。
 
-For example, you can rewrite
+例如，可以把下面这行
 
 ```java
 int tmp = 86400;  // tmp is the number of seconds in a day (don't do this!)
 ```
 
-as:
+改写为：
 
 ```java
 final int secondsPerDay = 86400;
 ```
 
-In general, variable names like `tmp`, `temp`, and `data` are awful, symptoms（症状） of extreme programmer laziness. Every local variable is temporary, and every variable is data, so those names are generally meaningless（无意义的）. Better to use a longer, more descriptive name, so that your code reads clearly all by itself.
+总的来说，`tmp`、`temp`、`data` 这类变量名很糟糕，是程序员极端懒惰的症状。每个局部变量都是临时的，每个变量都是数据，这些名字因此通常毫无意义。最好用更长、更具描述性的名字，让代码本身一读就懂。
 
-Follow the lexical（词汇的） naming conventions of the language. In both Python and Java, classes typically start with a capital letter, and variable names and method names start with a lowercase letter. But the two languages differ in how multi-word phrases（词组） are rendered into a method or variable name. Python uses snake_case (underscores separating the words of the phrase), while Java uses camelCase (capitalizing each word after the first, as in `startsWith` or `getFirstName`).
+遵循语言的词汇命名约定。Python 和 Java 中，类名通常以大写字母开头，变量名和方法名以小写字母开头。但把多词词组写成方法或变量名时，两种语言做法不同：Python 用 snake_case（下划线分隔词组中的各单词），Java 用 camelCase（首个单词之后的每个单词首字母大写，如 `startsWith`、`getFirstName`）。
 
-Java also uses **capitalization**（用大写） to distinguish global constants (`public static final`) from variables and local constants. `ALL_CAPS_WITH_UNDERSCORES` is used for `static final` constants. But the local variables declared inside a method, including local constants like `secondsPerDay` above, use camelCaseNames.
+Java 还用**大写**区分全局常量（`public static final`）与变量及局部常量。`static final` 常量用 `ALL_CAPS_WITH_UNDERSCORES`（全大写加下划线）。而方法内声明的局部变量，包括上文 `secondsPerDay` 这样的局部常量，则用 camelCaseNames（小驼峰）。
 
-In any language, method names are usually **verb phrases**（动词短语）, like `getDate` or `isUpperCase`, while variable and class names are usually noun phrases（名词短语）. Choose short words, and be concise, but avoid abbreviations（缩写）. For example, `message` is clearer than `msg`, and `word` is so much better than `wd`. Keep in mind that many of your teammates in class and in the real world will not be native English speakers, and abbreviations can be even harder for non-native speakers.
+在任何语言中，方法名通常是**动词短语**，如 `getDate`、`isUpperCase`；变量名和类名通常是名词短语。选短词、求简洁，但避免缩写。例如，`message` 比 `msg` 清晰，`word` 比 `wd` 好得多。记住，课内和现实中的许多队友并非以英语为母语，缩写对他们来说更难读懂。
 
-Avoid single-character variable names entirely except where they are easily understood by convention. For example, `x` and `y` make sense for Cartesian coordinates, and `i` and `j` as integer variables in `for` loops. But if your code is full of variables like `e`, `f`, `g`, and `h`, because you’re just picking them from the alphabet, then it will be **incredibly**（非常地） hard to read.
+完全避免单字母变量名，除非按惯例一目了然。例如笛卡尔坐标用 `x`、`y`，`for` 循环里的整数变量用 `i`、`j`，都属此类。但如果只是按字母表随手取 `e`、`f`、`g`、`h` 这样的变量名，代码就会**极其**难读。
 
-[Effectively Naming Software Thingies](https://medium.com/@rabinovichsagi/effectively-naming-software-thingies-fcea9d78a699) has some excellent advice about naming. Robert Martin’s [*Clean Code*](https://lib.mit.edu/record/cat00916a/mit.001511591) (chapter 2) is also highly recommended.
+[Effectively Naming Software Thingies](https://medium.com/@rabinovichsagi/effectively-naming-software-thingies-fcea9d78a699) 一文就命名给出了极好的建议。Robert Martin 的 [*Clean Code*](https://lib.mit.edu/record/cat00916a/mit.001511591)（第 2 章）也强烈推荐。
 
-The `leap` method has bad names: the method name itself, and the local variable name. What would you call them instead?
+`leap` 方法有糟糕的名字：方法名本身，以及局部变量名。你会改用哪些名字？
 
-#### READING EXERCISES
+#### 阅读练习
 
-##### Better method names
+##### 更好的方法名
 
 ```java
 public static boolean leap(int y) {
@@ -627,20 +625,20 @@ public static boolean leap(int y) {
 }
 ```
 
-Which of the following are good names for the `leap()` method?
+下列哪些是 `leap()` 方法的好名字？
 
 1. leap
 2. isLeapYear
 3. IsLeapYear
 4. is_divisible_by_4
 
-> `IsLeapYear` might be a fine name in another programming language, but in Java convention, only classes are Capitalized.
+> `IsLeapYear` 在别的编程语言里或许是个好名字，但按 Java 惯例，只有类名才首字母大写。
 >
-> `is_divisible_by_4` not only violates the Java convention (camelCase), but is also too low-level, and in fact inaccurate, since leap year computation is more complicated than divisibility by 4.
+> `is_divisible_by_4` 不仅违反 Java 惯例（camelCase），而且层次太低，实际上也不准确，因为闰年的计算比能否被 4 整除更复杂。
 
-##### Better variable names
+##### 更好的变量名
 
-Which of the following are good names for the `tmp` variable inside `leap()`?
+下列哪些是 `leap()` 内 `tmp` 变量的好名字？
 
 1. leapYearString
 2. yearString
@@ -648,33 +646,33 @@ Which of the following are good names for the `tmp` variable inside `leap()`?
 4. secondsPerDay
 5. s
 
-> Out of these choices, `yearString` is the best.
+> 在这些选项中，`yearString` 最好。
 >
-> `leapYearString` is inaccurate, because the year may not be a leap year after all. It’s premature to call it one.
+> `leapYearString` 不准确，因为这个年份未必是闰年，现在就这幺称呼为时过早。
 >
-> `temp` is just as bad as tmp.
+> `temp` 和 tmp 一样糟糕。
 >
-> `secondsPerDay` is completely inaccurate. Copy-and-pasting code can often produce out-of-context names like this, which is another reason to avoid copy and paste.
+> `secondsPerDay` 完全不准确。复制粘贴代码常常产生这种脱离上下文的名字，这也是要避免复制粘贴的又一个理由。
 >
-> `s` is a popular name for a string variable when it really is generic, any string, with no more specific meaning than that. It’s a poor choice here because this string is related to the year variable, so it’s more specific and deserves a specific name.
+> 当字符串变量真的泛指任意字符串、别无更具体的含义时，`s` 是常见命名。在这里它是个糟糕的选择，因为这个字符串与年份变量相关，含义更具体，理应配上具体的名字。
 
-##### Skip the comment
+##### 省掉注释
 
-Rename this variable so that the comment can be deleted entirely:
+重命名这个变量，让注释可以完全删掉：
 
 ```java
 int a = 18;  // this variable stores the age when you can first vote
 ```
 
-Rename `a` to:
+把 `a` 重命名为：
 
 `minimumVotingAge`, `ageCanVote`, `votingAge`, ...
 
-> `age` would not have all the information in the comment. `storesTheAgeWhenYouCanFirstVote` is definitely wordier than it needs to be.
+> `age` 不包含注释里的全部信息。`storesTheAgeWhenYouCanFirstVote` 则明显冗长过度。
 
-##### Types
+##### 类型
 
-Good names imply something about their type – what kinds of values they can represent. Which of these names say something to the reader about their type?
+好名字暗示着自己的类型——能表示哪类值。下列哪些名字向读者传达了类型信息？
 
 1. b
 2. **bookTitle**
@@ -684,23 +682,23 @@ Good names imply something about their type – what kinds of values they can re
 6. tmp
 7. **widthInPixels**
 
-> `b` and `previous` say nothing outside of context, and `tmp` is a notable offender of this guideline. The others constrain possible values even though they may not say specifically whether, say, `widthInPixels` is an `int` or `float`.
+> 脱离上下文后，`b` 和 `previous` 传达不了任何信息，`tmp` 是这条准则的著名反面典型。其余名字都约束了可能的取值，尽管未必明确说明类型，比如 `widthInPixels` 是 `int` 还是 `float`。
 >
-> Using names that suggest their types can be particularly good for the readability of dynamically-typed languages like Python and JavaScript, because they don’t have static types in variable declarations.
+> 用暗示类型的名字，对 Python、JavaScript 这类动态类型语言的可读性尤其有帮助，因为它们的变量声明没有静态类型。
 >
-> A programming practice that takes this idea to an extreme is [Hungarian notation](https://en.wikipedia.org/wiki/Hungarian_notation). Hungarian notation encodes the type into a highly-abbreviated prefix, such as `arru8NumberList` for an array of 8-bit unsigned ints, so there is a serious cost in readability.
+> 把这个思路推向极端的编程实践是[匈牙利命名法](https://en.wikipedia.org/wiki/Hungarian_notation)（Hungarian notation）：它把类型编码进高度缩写的前缀，例如用 `arru8NumberList` 表示 8 位无符号整数数组，可读性代价很大。
 
-### Use whitespace to help the reader
+### 用空白帮助读者
 
-Use consistent indentation. The [`leap`](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#leap) example is bad at this. The [`dayOfYear`](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#dayOfYear) example is much better. In fact, `dayOfYear` nicely lines up all the numbers into columns, making them easy for a human reader to compare and check. That’s a great use of whitespace.
+使用一致的缩进。[leap](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#leap) 示例在这一点上很糟糕，[dayOfYear](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/#dayOfYear) 示例好得多。实际上，`dayOfYear` 把所有数字整齐排成了列，便于人工比较核对，是空白用得好的典范。
 
-Put spaces within code lines to make them easy to read. The leap example has some lines that are packed together — put in some spaces.
+在代码行内部加空格，让代码更易读。leap 示例有些行挤在一起——应当加几个空格。
 
-Never use tab characters for indentation, only space characters. Note that we say *characters*, not keys. We’re not saying you should never press the Tab key, only that your editor should never put a tab character into your source file in response to your pressing the Tab key. The reason for this rule is that different tools treat tab characters differently — sometimes expanding them to 4 spaces, sometimes to 2 spaces, sometimes to 8. If you run “git diff” on the command line, or if you view your source code in a different editor, then the indentation may be completely screwed up. Just use spaces. Always set your programming editor to insert space characters when you press the Tab key. The 6.031 Eclipse installation has already been set up this way.
+缩进绝不要用制表符（tab），只用空格字符。注意，我们说的是*字符*，不是按键。不是说永远不能按 Tab 键，而是按下 Tab 键时，编辑器不应往源文件里放入制表符。这条规则的理由是：不同工具对制表符的处理不同，有时展开成 4 个空格，有时 2 个，有时 8 个。在命令行运行 git diff，或在另一个编辑器里查看源代码时，缩进可能就完全乱了。就用空格。把编程编辑器设置为：按 Tab 键时插入空格字符。6.031 的 Eclipse 安装已经这样配置好了。
 
-### Smelly example #3
+### 坏味道示例 #3
 
-Here’s a third example of smelly code that will illustrate the remaining points of this reading.
+这是第三个坏味道代码示例，将用来说明本文余下的要点。
 
 ```java
 public static int LONG_WORD_LENGTH = 5;
@@ -722,43 +720,43 @@ public static void countLongWords(String text) {
 }
 ```
 
-### Don’t use global variables
+### 不要使用全局变量
 
-Avoid global variables. Let’s break down what we mean by *global variable*. A global variable is:
+避免全局变量。先拆解一下我们所说的*全局变量*（global variable）。全局变量是：
 
-- a *variable*, a name whose value can be changed
-- that is *global*, accessible and changeable from anywhere in the program.
+- 一个*变量*：值可以改变的名字
+- 而且是*全局的*：在程序任何地方都能访问、也能修改
 
-[Global Variables Are Bad](http://c2.com/cgi/wiki?GlobalVariablesAreBad) has a good list of the dangers of global variables.
+[Global Variables Are Bad](http://c2.com/cgi/wiki?GlobalVariablesAreBad) 一文很好地列出了全局变量的种种危险。
 
-In Java, a global variable is declared `public static`. The `public` modifier makes it accessible anywhere, and `static` means there is a single instance of the variable.
+在 Java 中，全局变量声明为 `public static`。`public` 修饰符让它处处可访问，`static` 意味着该变量只有一个实例。
 
-However, with one additional modifier, `public static final`, and if furthermore the variable’s type is immutable, then the name becomes a global *constant*. A global constant can be read anywhere in the program but never reassigned or mutated, so the risks go away. Global constants are common and useful.
+不过，再加上一个修饰符，变成 `public static final`，并且变量的类型不可变，这个名字就成了全局*常量*。全局常量在程序任何地方都可读，但绝不会被重新赋值或修改，风险随之消失。全局常量很常见，也很有用。
 
-In general, convert global variables into parameters and return values, or put them inside objects that you’re calling methods on. We’ll see many techniques for doing that in future readings.
-
----
-
-#### READING EXERCISES
+总的来说，应当把全局变量转化为参数和返回值，或者放进调用方法所用的对象里。后续阅读会介绍许多这样的技术。
 
 ---
 
-### Kinds of variables in snapshot diagrams
+#### 阅读练习
 
-When we’re drawing snapshot diagrams, it’s important to distinguish between different kinds of variables:
+---
 
-- a *local variable* inside a method
-- an instance variable inside an instance of an object
-  - an instance variable may also be called a *field* (particularly in Java), a *property* (TypeScript/JavaScript), a *member variable* (C++), or an *attribute* (Python).
-- a *static variable* associated with a class
+### 快照图中的各类变量
 
-A local variable comes into existence when a method is called, and then disappears when the method returns. If multiple calls to the same method are in progress (for example because of recursion), then each call will have its own independent local variables.
+画快照图时，区分不同种类的变量很重要：
 
-An instance variable comes into existence when an object is created with `new`, and then disappears when the object is no longer accessible and becomes garbage-collected. Each object instance has its own instance variables.
+- 方法内的*局部变量*
+- 对象实例内的*实例变量*
+  - 实例变量也称为 *field*（尤其在 Java 中）、*property*（TypeScript/JavaScript）、*成员变量*（C++）或*属性*（Python）。
+- 与类关联的*静态变量*
 
-A static variable comes into existence when the program starts (or more precisely when the class containing the variable is first loaded, since that might be delayed), and exists for the rest of the life of the program.
+局部变量在方法被调用时产生，方法返回时消失。如果同一方法有多个调用在进行（例如因为递归），每个调用都有各自独立的局部变量。
 
-Here is a simple piece of code that uses all three kinds of variables:
+实例变量在对象用 `new` 创建时产生，在对象不再可访问、被垃圾回收后消失。每个对象实例都有自己的实例变量。
+
+静态变量在程序启动时产生（更准确地说，是在包含该变量的类首次加载时，因为加载可能推迟），并在程序余下的生命期中一直存在。
+
+下面这段简单的代码用到了全部三种变量：
 
 ```java
 class Payment {
@@ -773,29 +771,29 @@ class Payment {
 }
 ```
 
-In the next two exercises, you will construct a snapshot diagram that shows the state of this program.
+在接下来两道练习中，你将构造一幅快照图，展示这个程序的状态。
 
 ---
 
-#### READING EXERCISES
+#### 阅读练习
 
 ---
 
-### Methods should return results, not print them
+### 方法应当返回结果，而不是打印出来
 
-`countLongWords` isn’t ready for change. It sends some of its result to the console, `System.out`. That means that if you want to use it in another context — where the number is needed for some other purpose, like computation rather than human eyes — it would have to be rewritten.
+`countLongWords` 不易于变更。它把一部分结果送到了控制台 `System.out`。这意味着，如果想在别的场景使用它——比如数字要用于计算而不是给人看——就不得不重写。
 
-In general, only the highest-level parts of a program should interact with the human user or the console. Lower-level parts should take their input as parameters and return their output as results. The sole exception here is debugging output, which can of course be printed to the console. But that kind of output shouldn’t be a part of your design, only a part of how you debug your design.
+一般而言，程序中只有最高层的部分才与人类用户或控制台交互。低层部分应当以参数接收输入、以返回值给出输出。这里唯一的例外是调试输出，它当然可以打印到控制台，但这种输出不应是设计的一部分，只是调试设计的一种手段。
 
 ---
 
-#### READING EXERCISES
+#### 阅读练习
 
-##### Returning results
+##### 返回结果
 
-If you were going to change `countLongWords` to return the result that it currently prints to the console, which of the following method signatures would be *capable* of returning that value? Which would be the *best* choice among the given options?
+如果要把 `countLongWords` 改为返回它目前打印到控制台的结果，下列哪些方法签名*有能力*返回该值？给定选项中哪一个是*最佳*选择？
 
-Capable of returning the result:
+有能力返回该结果的方法签名：
 
 ```
 public static void countLongWords(String text)
@@ -805,7 +803,7 @@ public static String countLongWords(String text)
 public static List<Integer> countLongWords(String text)
 ```
 
-Best choice for returning the result:
+返回该结果的最佳选择：
 
 ```
 public static void countLongWords(String text)
@@ -815,17 +813,17 @@ public static String countLongWords(String text)
 public static List<Integer> countLongWords(String text)
 ```
 
-> The result printed to the console is a nonnegative integer (`n`), which could be returned as `int`, as `double`, as `String`, or as a 1-element integer list.
+> 打印到控制台的结果是一个非负整数（`n`），可以用 `int`、`double`、`String` 或单元素整数列表返回。
 >
-> The best choice would be `int`, because it most closely matches the set of values that the method can return. The other types allow for too many illegal possible return values, which is less safe from bugs.
+> 最佳选择是 `int`，因为它与方法能返回的值集合最贴近。其他类型允许过多非法的返回值，不利于远离 bug。
 
 ---
 
-##### Returning two results
+##### 返回两个结果
 
-The `countLongWords` method actually has two results – the `n` currently printed to the console, and `longestWord` currently stored in a global variable. Which of the following method signatures would be capable of returning both results, without printing to the console or using a global variable? Which would be the best choice among the given options?
+`countLongWords` 方法实际上有两个结果——目前打印到控制台的 `n`，以及目前存放在全局变量里的 `longestWord`。下列哪些方法签名既能返回这两个结果，又不用打印控制台、不用全局变量？给定选项中哪一个最佳？
 
-Capable of returning both results:
+有能力返回两个结果的方法签名：
 
 ```
 public static void countLongWords(String text)
@@ -835,7 +833,7 @@ public static List<String> countLongWords(String text)
 public static Pair<Integer,String> countLongWords(String text)
 ```
 
-Best choice for returning both results:
+返回两个结果的最佳选择：
 
 ```
 public static void countLongWords(String text)
@@ -845,17 +843,17 @@ public static List<String> countLongWords(String text)
 public static Pair<Integer,String> countLongWords(String text)
 ```
 
-> A `String` return value could conceivably be used for this, e.g. by returning `n + "," + longestWord`. But this is a bad choice, because it doesn’t benefit from static checking. A caller of the method could accidentally use the return value as if it were just `longestWord` (without first splitting off and removing the `n` value), and the Java compiler wouldn’t tell the caller they were doing something wrong.
+> 返回 `String` 理论上也可行，比如返回 `n + "," + longestWord`。但这是个糟糕的选择，因为它得不到静态检查的好处。调用者可能误把返回值当作 `longestWord` 来用（没有先拆出并去掉 `n`），Java 编译器却不会提示调用者做错了。
 >
-> A two-element `List<String>` is slightly better, with one element as `n` (converted to a `String`) and the other as `longestWord`. But this still has weak static checking, because a caller could confuse which order they are in, with no error from the Java compiler.
+> 双元素 `List<String>` 稍好，一个元素放 `n`（转成 `String`），另一个放 `longestWord`。但静态检查依然薄弱：调用者可能搞混两者的顺序，Java 编译器不会报错。
 >
-> The `Pair<Integer,String>` idea would be the best choice for static checking. The two parts of the return value are clearly separated and clearly typed, one as an integer and the other as a string. Java unfortunately does not have a built-in `Pair` type, but [some third-party libraries](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/tuple/Pair.html) do, and it’s also very easy to write one when you need it.
+> `Pair<Integer,String>` 的思路对静态检查最好。返回值的两个部分清晰分离、类型明确，一个是整数，一个是字符串。遗憾的是，Java 没有内置的 `Pair` 类型，不过[一些第三方库](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/tuple/Pair.html)提供了它，需要时自己写一个也很容易。
 
 ---
 
-### Avoid special-case code
+### 避免特殊情况代码
 
-Programmers are often tempted to write special code to deal with what seem like special cases – parameters that are 0, for example, or empty lists, or empty strings. The `countLongWords` example falls into this trap by handling an empty `words` list specially:
+程序员常常忍不住为看似特殊的情况写特殊代码——比如值为 0 的参数、空列表、空字符串。`countLongWords` 示例就掉进了这个陷阱：它对空的 `words` 列表做了特殊处理：
 
 ```java
     if (words.size() == 0) {
@@ -872,21 +870,21 @@ Programmers are often tempted to write special code to deal with what seem like 
 }
 ```
 
-The starting `if` statement is unnecessary. If it were omitted, and the `words` list is empty, then the `for` loop simply does nothing, and `0` is printed anyway. In fact, handling this special case separately has led to a possible bug – a difference in the way an empty list is handled, compared to a nonempty list that happens to have no long words on it.
+开头那个 `if` 语句没有必要。如果删掉它，当 `words` 列表为空时，`for` 循环什么也不做，照样打印 `0`。实际上，单独处理这个特殊情况反而引入了一个潜在 bug——空列表的处理方式，与恰好不含长单词的非空列表不一致。
 
-**Actively resist the temptation（诱惑） to handle special cases separately.** If you find yourself writing an `if` statement for a special case, stop what you’re doing, and instead think harder about the general-case code, either to confirm that it can actually already handle the special case you’re worrying about (which is often true!), or put in a little more effort to make it handle the special case. If you haven’t even written the general-case code yet, but are just trying to deal with the easy cases first, then you’re doing it in the wrong order. Tackle（解决） the general case first.
+**主动抵制单独处理特殊情况的诱惑。**一旦发现自己在为特殊情况写 `if` 语句，就停下来，更深入地思考一般情形的代码：要么确认它其实已经能处理你担心的特殊情况（事实往往如此！），要么再花一点功夫让它能处理。如果连一般情形的代码都还没写，就想先搞定容易的情况，那顺序就错了。先解决一般情形。
 
-Writing broader, general-case code pays off（获得回报）. It results in a shorter method, which is easier to understand and has fewer places for bugs to hide. It is likely to be safer from bugs, because it makes fewer assumptions about the values it is working with. And it is more ready for change, because there are fewer places to update when a change to the method’s behavior is made.
+写更宽泛的一般情形代码是有回报的。它让方法更短、更易理解，bug 的藏身之处也更少。它多半更远离 bug，因为对所处理值的假设更少；也更易于变更，因为方法行为改变时需要更新的地方更少。
 
-Some programmers justify handling special cases separately with a belief that it increases the overall performance of the method, by returning a hard coded answer for a special case right away. For example, when writing a sort algorithm, it can be tempting to check whether the size of the list is 0 or 1 at the very start of the method, since you can then return immediately with no need to sort at all. Or if the size is 2, just do a comparison and a possible swap. These optimizations might indeed make sense — but not until you have evidence that they actually would matter to the speed of the program! If the sort method is almost never called with these special cases, then adding code for them just adds complexity, overhead, and hiding-places for bugs, without any practical improvement in performance. Write a clean, simple, general-case algorithm first, and optimize it later, *only* if it would actually help.
+有些程序员为单独处理特殊情况辩护，理由是这样能为特殊情况立即返回硬编码的答案，提高方法的整体性能。例如写排序算法时，很容易想在方法开头先检查列表长度是否为 0 或 1，这样就能立即返回，完全不必排序；长度为 2 时，只做一次比较和可能的交换。这些优化或许确有道理——但前提是有证据表明它们确实影响程序速度！如果排序方法几乎从不在这些特殊情况下被调用，为它们添加代码只会增加复杂度、开销和 bug 的藏身之处，性能却毫无实际改善。先写干净、简单的一般情形算法，之后再优化，而且*仅当*确有帮助时才优化。
 
 ---
 
-#### READING EXERCISES
+#### 阅读练习
 
-##### Bug hiding in a special case
+##### 藏在特殊情况里的 bug
 
-Smelly Example #3 (reproduced below) starts with an `if` statement that handles a special case, prints `0`, and returns immediately. But this makes the behavior of the special case inconsistent with other cases where the code would print `0`, for example when the list is nonempty but has no long words on it. Which line of code from the general-case code did the special case also need to do?
+坏味道示例 #3（转引如下）以一个 `if` 语句开头：处理特殊情况、打印 `0` 并立即返回。但这使特殊情况的行为与其他同样会打印 `0` 的情形不一致，例如列表非空但恰好不含长单词的情形。一般情形代码中的哪一行，是特殊情况也需要执行的？
 
 ```java
          if (words.size() == 0) {
@@ -906,7 +904,7 @@ Smelly Example #3 (reproduced below) starts with an `if` statement that handles 
 
 A
 
-B !
+B
 
 C
 
@@ -916,32 +914,32 @@ E
 
 F
 
-> The special case code failed to clear the global variable `longestWord`, which *does* get cleared in other cases where the result is `0`. This odd variation in behavior is likely to lead to unexpected bugs in code depending on this method.
+> 特殊情况代码漏掉了清空全局变量 `longestWord` 这一步，而其他结果为 `0` 的情形都会清空它。这种行为的古怪差异，很容易给依赖此方法的代码带来意想不到的 bug。
 >
-> Note that the best way to fix this is *not* to copy `longestWord = ""` into the special-case `if` statement. Instead the special case should be deleted entirely.
+> 注意，最好的修复办法*不是*把 `longestWord = ""` 复制进特殊情况的 `if` 语句，而是把特殊情况整个删掉。
 
 ---
 
-## Summary
+## 总结
 
-Code review is a widely-used technique for improving software quality by human inspection. Code review can detect many kinds of problems in code, but as a starter, this reading talked about these general principles of good code:
+代码评审是用人工检查来改进软件质量的常用技术。它能发现代码中的许多问题。作为入门，本文讨论了良好代码的以下通用原则：
 
-- Don’t Repeat Yourself (DRY)
-- Comments where needed
-- Fail fast
-- Avoid magic numbers
-- One purpose for each variable
-- Use good names
-- Use whitespace to help the reader
-- Don’t use global variables
-- Methods should return results, not print them
-- Avoid special-case code
+- 不要重复自己（DRY）
+- 在需要处写注释
+- 快速失败
+- 避免魔法数字
+- 每个变量只有一个用途
+- 起好名字
+- 用空白帮助读者
+- 不要使用全局变量
+- 方法应当返回结果，而不是打印出来
+- 避免特殊情况代码
 
-The topics of today’s reading connect to our three key properties of good software as follows:
+今天阅读的主题与良好软件的三大特性关联如下：
 
-- **Safe from bugs.** In general, code review uses human reviewers to find bugs. DRY code lets you fix a bug in only one place, without fear that it has propagated elsewhere. Documenting your assumptions with clear comments makes it less likely that another programmer will introduce a bug. The Fail Fast principle detects bugs as early as possible. Avoiding global variables makes it easier to localize bugs related to variable values, since non-global variables can be changed in only limited places in the code.
-- **Easy to understand.** Code review is really the only way to find obscure or confusing code, because other people are reading it and trying to understand it. Using judicious comments, avoiding magic numbers, keeping one purpose for each variable, using good names, and using whitespace well can all improve the understandability of code.
-- **Ready for change.** Code review helps here when it’s done by experienced software developers who can anticipate what might change and suggest ways to guard against it. DRY code is more ready for change, because a change only needs to be made in one place. Returning results instead of printing them makes it easier to adapt the code to a new purpose.
+- **远离 bug。**代码评审靠人来找到 bug。DRY 的代码让你只在一处修复 bug，不必担心它蔓延到了别处。用清晰的注释记录假设，能降低其他程序员引入 bug 的概率。快速失败原则让 bug 尽早暴露。避免全局变量让与变量值相关的 bug 更容易定位，因为非全局变量在代码中只有有限的位置可被修改。
+- **易于理解。**要发现晦涩难懂的代码，代码评审几乎是唯一途径，因为有别人在阅读并试图理解它。善用注释、避免魔法数字、每个变量只有一个用途、起好名字、用好空白，都能提高代码的可理解性。
+- **易于变更。**评审由经验丰富的软件开发者完成时，这一目标受益最多：他们能预见什么可能变化，并建议防范办法。DRY 的代码更易于变更，因为改动只需做在一处。返回结果而不是打印结果，让代码更容易改作新用途。
 
-Code review is not the only software development practice with strong supporting evidence. Another is: [sleep](https://increment.com/teams/the-epistemology-of-software-quality/).
+有强有力证据支持的软件开发实践不止代码评审一种，另一项是：[睡觉](https://increment.com/teams/the-epistemology-of-software-quality/)。
 

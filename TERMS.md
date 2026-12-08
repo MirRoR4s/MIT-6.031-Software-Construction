@@ -104,6 +104,7 @@
 | regression testing | 回归测试 |
 | test-first debugging | 测试先行调试 |
 | iterative development | 迭代开发 |
+| corner case | 极端情况 |
 | static checking | 静态检查 |
 | dynamic checking | 动态检查 |
 | strong typing | 强类型 |
@@ -112,6 +113,26 @@
 | unit test | 单元测试 |
 | version control | 版本控制 |
 | code review | 代码评审 |
+| fail fast | 快速失败 |
+| magic number | 魔法数字 |
+| code smell | 代码坏味道 |
+| working copy | 工作副本 |
+| staging area | 暂存区 |
+| check out (checkout) | 检出 |
+| directed acyclic graph (DAG) | 有向无环图 |
+| behavioral equivalence | 行为等价 |
+| deterministic | 确定性的 |
+| nondeterministic | 非确定性的 |
+| underdetermined | 欠定的 |
+| incomparable | 不可比 |
+| declarative specification | 声明式规格说明 |
+| operational specification | 操作式规格说明 |
+| checked exception | 已检查异常 |
+| unchecked exception | 未检查异常 |
+| exception translation | 异常翻译 |
+| firewall | 防火墙 |
+| decoupling | 解耦 |
+| contract | 合同 |
 
 ## 如何追加新术语
 

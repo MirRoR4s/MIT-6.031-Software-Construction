@@ -59,7 +59,7 @@ b *= 3;        // (7)
 <details>
 <summary>答案</summary>
 
-第 5 行。`b` 在第 3 行声明于 `if` 分支的花括号内，其作用域到第 4 行的 `}` 结束。因此第 5 行的 `b = 4;` 引用了一个不存在的变量，编译器会报「找不到符号」。第 7 行同样会报错，但第 5 行更早。
+第 5 行。`b` 声明在第 3 行 `if` 分支的花括号内，作用域到第 4 行的 `}` 结束。因此第 5 行的 `b = 4;` 引用了一个不存在的变量，编译器会报「找不到符号」。第 7 行同样会报错，但第 5 行更早。
 
 </details>
 
@@ -234,7 +234,7 @@ String s = "hello";
 Point pt = new Point(5, -3);
 ```
 
-要更多细节，变量还可以标注声明的类型。有人喜欢写 `x:int` 而不是 `int x`，两种写法都可以。
+要更多细节，还可以给变量标注声明的类型。有人喜欢写 `x:int` 而不是 `int x`，两种写法都可以。
 
 #### 阅读练习
 
@@ -463,7 +463,7 @@ if (s == t) { ... }
 <details>
 <summary>答案</summary>
 
-「可能返回 true」这条是对的。Java 编译器可能会驻留内容相同的字符串字面量，让 `s` 和 `t` 复用同一个 `String` 对象，此时 `s == t` 恰好为 true。这恰恰掩盖了 bug：对对象用 `==` 本来就是错误的相等测试方式，只是碰巧「能工作」；一旦换一种构造字符串的方式，比较就会悄悄失效。
+「可能返回 true」这条是对的。Java 编译器可能会让内容相同的字符串字面量驻留，使 `s` 和 `t` 复用同一个 `String` 对象，此时 `s == t` 恰好为 true。这恰恰掩盖了 bug：对对象用 `==` 本来就是错误的相等测试方式，只是碰巧「能工作」；一旦换一种构造字符串的方式，比较就会悄悄失效。
 
 </details>
 
@@ -488,7 +488,7 @@ if (s == t) { ... }
 
 这个 `cities` 列表可以表示一段从 Boston 到 Bogotá 再到 Barcelona 的旅程。
 
-**`Map` 与 Python 的字典相似。**在 Python 中，映射的**键**必须是可哈希的。Java 也有类似的要求，等我们讨论 Java 对象之间的相等性如何工作时再展开。
+**`Map` 与 Python 的字典相似。**在 Python 中，映射的**键**必须可哈希。Java 也有类似的要求，等我们讨论 Java 对象之间的相等性如何工作时再展开。
 
 `Map` 的常用操作举例：
 
@@ -630,7 +630,7 @@ Map<String,Turtle> turtles = new HashMap<>();
 
 ### 迭代
 
-那么我们可能有：
+于是我们可能会有这样几个变量：
 
 ```java
 List<String> cities        = new ArrayList<>();
@@ -638,7 +638,7 @@ Set<Integer> numbers       = new HashSet<>();
 Map<String,Turtle> turtles = new HashMap<>();
 ```
 
-一个非常常见的任务是遍历 cities、numbers、turtles 这样的集合。
+遍历 cities、numbers、turtles 这样的集合是非常常见的任务。
 
 在 Python 中：
 
@@ -784,7 +784,7 @@ for (double treasure : treasures.values()) {
 - 罗盘的方位：北、南、东、西
 - 可用的颜色：黑、灰、红、……
 
-当值的集合小而有限时，把这些值全都定义为命名常量是合理的。Java 把它称为**枚举**，并用 `enum` 结构来表达。
+当值的集合小而有限时，把这些值全都定义为命名常量是合理的。Java 把这种做法称为**枚举**，并用 `enum` 结构来表达。
 
 ```java
 public enum Month { 
@@ -849,7 +849,7 @@ API 的全称是应用编程接口（application programming interface）。如�
 
 在 _Class BufferedReader_ 标题下面，是 `BufferedReader` 的类层次结构（class hierarchy）和已实现接口的列表。`BufferedReader` 对象可以使用所有这些类型的全部方法（再加上它自己的方法）。
 
-接下来是直接子类（direct subclass）；对接口来说，则是实现它的类。这能帮我们发现，例如，[`HashMap`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/HashMap.html) 是 [`Map`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/Map.html) 的一种实现。
+接下来是直接子类（direct subclass）；对接口来说，则是实现它的类。例如，它能帮我们发现 [`HashMap`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/HashMap.html) 是 [`Map`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/Map.html) 的一种实现。
 
 再往下是**类的描述**。这些描述有时略显晦涩，但**要理解一个类，首先应读的就是这里**。
 
