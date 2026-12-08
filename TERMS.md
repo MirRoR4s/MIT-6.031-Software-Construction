@@ -92,7 +92,7 @@
 | integration test | 集成测试 |
 | annotation | 注解 |
 | black box testing | 黑盒测试 |
-| glass box testing | 玻璃盒测试 |
+| glass box testing | 白盒测试（原文用词，即通常所说的白盒测试） |
 | coverage | 覆盖率 |
 | statement coverage | 语句覆盖 |
 | branch coverage | 分支覆盖 |
