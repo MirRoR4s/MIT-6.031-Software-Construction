@@ -214,7 +214,7 @@ Didit 系统会临时克隆你的 github.mit.edu 仓库来构建并测试代码�
 
 6.031 使用的版本控制系统是 [Git](http://git-scm.com/)。它功能强大，值得学习，但用户界面可能让人极其沮丧。什么是 Git 的用户界面？
 
-- **在 6.031 中，我们将在命令行上使用 Git。**命令行是绕不开的现实，正因为它非常强大，才无处不在。
+- **在 6.031 中，我们将在命令行上使用 Git**。命令行是绕不开的现实，正因为它非常强大，才无处不在。
 - 命令行会让你很难看清仓库里正在发生什么。Mac 和 Windows 上可以试试 [SourceTree](http://www.sourcetreeapp.com/)（见右图）。在任何平台上，[gitk](http://git-scm.com/docs/gitk) 都能提供基本的 Git 图形界面。其他选择可以问 Google。
 
 ![SourceTree 界面](assets/05-version-control/sourcetree.png)

@@ -152,7 +152,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
    你不应把代码存放在工作区目录里。代码应放到其他地方（在 6.031 中，你会用 Git 在终端里完成这件事），然后按照作业说明把代码导入 Eclipse。
 
-   Eclipse 窗口的左侧是 Package Explorer（包资源管理器），它显示工作区中的所有项目。**Package Explorer 看上去像文件浏览器，但它并不是。**它会重新排布文件和文件夹，包含一些既不是文件也不是文件夹的内容，还会收录存储在硬盘任意位置、但已加入工作区的项目。
+   Eclipse 窗口的左侧是 Package Explorer（包资源管理器），它显示工作区中的所有项目。**Package Explorer 看上去像文件浏览器，但它并不是**。它会重新排布文件和文件夹，包含一些既不是文件也不是文件夹的内容，还会收录存储在硬盘任意位置、但已加入工作区的项目。
 
 > [6.031 技术常见问题解答](https://web.mit.edu/6.031/www/sp21/general/technical-faq/) 提供了一些提示和技巧，帮助你充分利用 Eclipse。
 
