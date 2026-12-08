@@ -1,2 +1,6 @@
 # OpenCode 本地会话数据
 .zcode/
+
+# skill 安装残留
+.agents/
+skills-lock.json

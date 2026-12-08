@@ -44,8 +44,11 @@
 0. **先加载 skill**：用 skill 工具加载 `docs-translate-zh`，按其质量契约（信、达、雅）、
    `SKILL.md` 工作流程和 `references/translation-review.md` 审阅清单工作。忠实性要求
    （逐段对照、不增删、不摘要化、must/should/may 强度对应「必须/应当/可以」不得互换、
-   数值版本原样等）以 skill 为准，本文件不再重复。若 skill 未安装，先执行
-   `npx skills add processmission/agent-skills --skill docs-translate-zh`。
+   数值版本原样等）以 skill 为准，本文件不再重复。该 skill 已安装在用户级
+   `~/.agents/skills/docs-translate-zh`，正常情况下用 skill 工具直接加载即可，**不要执行安装命令**；
+   仅当 skill 列表中确实找不到它时，才在用户主目录（而非仓库内）执行
+   `npx skills add processmission/agent-skills --skill docs-translate-zh`——
+   在仓库内安装会产生 `.agents/` 和 `skills-lock.json` 垃圾文件，禁止。
 1. 抓取官方页面原文，通读全文后再逐段翻译（skill 要求：先建立完整上下文）。
 2. 对照 `TERMS.md`，新术语先补录进 `TERMS.md` 再使用。
 3. 逐段翻译并写入 `lecture/` 对应文件。
