@@ -1,4 +1,4 @@
-# [Reading 4: Code Review](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/)
+# [Reading 4: 代码评审](https://web.mit.edu/6.031/www/sp21/classes/04-code-review/)
 
 **Software in 6.031**
 

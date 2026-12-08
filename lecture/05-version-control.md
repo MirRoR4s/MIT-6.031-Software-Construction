@@ -1,4 +1,4 @@
-# [Reading 5: Version Control](https://web.mit.edu/6.031/www/sp21/classes/05-version-control/)
+# [Reading 5: 版本控制](https://web.mit.edu/6.031/www/sp21/classes/05-version-control/)
 
 **Software in 6.031**
 

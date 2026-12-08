@@ -1,6 +1,4 @@
-# Getting Started
-
-> 原文：<https://web.mit.edu/6.031/www/sp21/getting-started/>
+# [Getting Started: 快速开始](https://web.mit.edu/6.031/www/sp21/getting-started/)
 
 > 6.031 要求你快速上手。你需要：
 >
@@ -122,7 +120,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
 11. ![](assets/00-getting-started/select-workspace.png)
 
-    **选择一个目录作为工作区（workspace）**：安装程序会自动启动 Eclipse，并提示你选择工作区的位置。
+    **选择一个目录作为工作区**：安装程序会自动启动 Eclipse，并提示你选择工作区的位置。
 
     Eclipse 会把配置数据存放在这个文件夹中。
 
@@ -169,7 +167,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
     1. 在首选项中进入 *Java → Installed JREs*。确保只有「Java SE 15」或「15.0.2」处于勾选状态。如果它没有出现在列表中，点击 Search。
     2. 进入 *Java → Compiler*，把「Compiler compliance level」设为 15。
 
-3. 确保**断言始终处于开启状态**。断言（assertion）是让代码远离 bug 的有力工具，但 Java 默认关闭断言。
+3. 确保**断言始终处于开启状态**。断言是让代码远离 bug 的有力工具，但 Java 默认关闭断言。
 
    在首选项中进入 *Java → Installed JREs*。选中 Java 15，点击「Edit…」，在「Default VM arguments」框中输入：`-ea`（表示 enable assertions，启用断言）。点击 Finish。
 
@@ -219,7 +217,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
 让许多学生觉得学习 Git 更难的一个原因是：Git 是一个命令行程序。如果你不熟悉命令行，可能会感到困惑。
 
-命令行是你与计算机交互的一种界面，类似于 Mac 的 Finder 或 Windows 的资源管理器（Windows Explorer），区别在于它以文本为基础。顾名思义，你通过「命令」与它交互——每行输入以一个命令开头，后跟零个或多个参数，彼此以空格分隔。命令行会跟踪你当前所在的目录（文件夹），而这对许多你可能要运行的命令来说都很重要。
+命令行是你与计算机交互的一种界面，类似于 Mac 的 Finder 或 Windows 的资源管理器（Windows Explorer），区别在于它以文本为基础。顾名思义，你通过「命令」与它交互：每行输入以一个命令开头，后跟零个或多个参数，彼此以空格分隔。命令行会跟踪你当前所在的目录（文件夹），而这对许多你可能要运行的命令来说都很重要。
 
 在 **macOS 和 Linux** 上，打开**终端**（Terminal）应用程序。
 
@@ -237,7 +235,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
   在你不确定自己身在何处时，打印出当前目录。
 
-  在配置良好的系统上，当前目录会作为提示符（prompt）的一部分显示——系统就绪、可以接收命令时会显示提示符。如果你的系统并非如此，请在 Piazza 上发帖，寻求配置提示符的帮助。
+  在配置良好的系统上，当前目录会作为提示符的一部分显示：系统就绪、可以接收命令时会显示提示符。如果你的系统并非如此，请在 Piazza 上发帖，寻求配置提示符的帮助。
 
 - **`ls`**（list，列出）
 
@@ -249,7 +247,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
   在当前目录中创建一个新目录。要创建一个名为 `goodbye` 的目录，使用 `mkdir goodbye`。
 
-- ***上方向键**与*下方向键***
+- **上方向键**与*下方向键*
 
   用*上方向键*把你刚运行过的命令重新放回命令行。接下来你可以编辑这条命令来改正笔误，或直接按*回车*再运行一次。
 
@@ -272,7 +270,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
 2. **编辑提交消息。**
 
-   每个 Git 提交都有一条描述性的消息，称为提交消息（commit message）。从下面两个选项中任选其一，配置你的提交消息编辑器。
+   每个 Git 提交都有一条描述性的消息，称为提交消息。从下面两个选项中任选其一，配置你的提交消息编辑器。
 
    | 选项 1：设置一个易用的编辑器 | 选项 2：使用 Vim |
    | --- | --- |
@@ -282,7 +280,7 @@ Eclipse 集成开发环境（integrated development environment, IDE）是一套
 
    我们将在本指南的第 7 步看到，`git log` 是一个用于查看仓库历史的命令。
 
-   为了创建一个能概括仓库历史的特殊版 `git log`，我们来创建一个 `git lol` *别名*（alias），使用下面这条命令（**必须写成一行**）：
+   为了创建一个能概括仓库历史的特殊版 `git log`，我们来创建一个 `git lol` 别名，使用下面这条命令（**必须写成一行**）：
 
    ```
    git config --global alias.lol "log --graph --oneline --decorate --color --all"
@@ -457,7 +455,7 @@ a67cc45..b4db9b0  main -> main
 
 ### 执行合并
 
-如果你在自己的仓库里做了一些改动，又想把另一个仓库的改动并进来，就需要以某种方式把两者合并。从提交的角度看，实际要做的是创建一个特殊的*合并提交（merge commit）*，把两边的改动组合起来。这个过程具体如何进行，取决于改动本身。
+如果你在自己的仓库里做了一些改动，又想把另一个仓库的改动并进来，就需要以某种方式把两者合并。从提交的角度看，实际要做的是创建一个特殊的*合并提交*，把两边的改动组合起来。这个过程具体如何进行，取决于改动本身。
 
 如果运气好，你做的改动和从远程仓库下载的改动互不冲突。例如，你改了一个文件，而项目搭档改了另一个文件；这种情况下，直接把两个改动都收下是安全的。类似地，你们也可能改的是同一个文件的不同部分。这些情况下，Git 可以自动完成合并。运行 `git pull` 时会弹出一个编辑器，就像你正在做一次提交一样：这是 Git 自动生成的合并提交的提交消息。保存并关闭这个编辑器后，合并提交就创建完成，两边的改动就都并入了。此时，你可以再次尝试 `git push`。
 

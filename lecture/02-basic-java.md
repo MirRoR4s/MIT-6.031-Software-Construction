@@ -1,6 +1,4 @@
-# Reading 2: Basic Java
-
-> 原文：<https://web.mit.edu/6.031/www/sp21/classes/02-basic-java/>
+# [Reading 2: Java 基础](https://web.mit.edu/6.031/www/sp21/classes/02-basic-java/)
 
 > **课前一晚截止：**你必须在美东时间 2 月 18 日（星期四）22:00 之前完成本篇阅读中的阅读练习和 Java Tutor 练习。这些练习按你投入的努力程度评分，而不是按对错评分，详见[课程通用信息](https://web.mit.edu/6.031/www/sp21/general/#classes_readings_and_nanoquizzes)。
 
@@ -38,7 +36,7 @@
 
 面板中 Basic Java 和 Numbers & Strings 两个类别都显示「✓ 2/2」，表示已全部完成。
 
-接下来回答几个问题，检验你对 Java 基础与 Python 基础之间差异的理解：
+接下来回答几个问题，检验你是否理解了 Java 基础与 Python 基础的差异：
 
 #### 阅读练习
 
@@ -84,7 +82,7 @@ b *= 3;        // (7)
 
 </details>
 
-**你又是谁？（Who are you again?）**
+**你又是谁？**
 
 如果我们完成了上面要求的所有改动，再把 if-else 中 `else` 子句的函数体注释掉，会发生什么？
 
@@ -153,7 +151,7 @@ celsius = (fahrenheit - 32) * 5 / 9
 <details>
 <summary>答案</summary>
 
-`??? celsius = (fahrenheit - 32) * (5.0 / 9);`。`(5 / 9)` 是两个 `int` 相除，整数除法得到 0，`celsius` 会永远是 0.0。第一种写法在本例中结果碰巧正确——表达式从左到右求值，左操作数已是 `double`，整个表达式都按浮点运算——但它的正确性依赖求值顺序，读者也容易把它误读成 `(fahrenheit - 32) × (5/9)`；日后一旦调整表达式顺序或改变 `fahrenheit` 的类型，就可能悄悄引入整数除法。写出 `5.0 / 9` 则把「这里要做浮点除法」的意图表达得清清楚楚，既安全又易懂。
+`??? celsius = (fahrenheit - 32) * (5.0 / 9);`。`(5 / 9)` 是两个 `int` 相除，整数除法得到 0，`celsius` 会永远是 0.0。第一种写法在本例中结果碰巧正确：表达式从左到右求值，左操作数已是 `double`，整个表达式都按浮点运算。但它的正确性依赖求值顺序，读者也容易把它误读成 `(fahrenheit - 32) × (5/9)`；日后一旦调整表达式顺序或改变 `fahrenheit` 的类型，就可能悄悄引入整数除法。写出 `5.0 / 9` 则把「这里要做浮点除法」的意图表达得清清楚楚，既安全又易懂。
 
 </details>
 
@@ -169,7 +167,7 @@ celsius = (fahrenheit - 32) * 5 / 9
 <details>
 <summary>答案</summary>
 
-`System.out.println(fahrenheit + " -> " + celsius);`。Java 的 `println` 不接受多个参数（第一种写法是静态错误），也没有 Python 那样的 `%` 格式化运算符（第三种同样是静态错误）。字符串拼接 `+` 会自动把 `double` 转成文本，简单直接。第四种写法也能编译并打印同样的结果，但绕了一大圈，不如直接拼接清晰。
+`System.out.println(fahrenheit + " -> " + celsius);`。Java 的 `println` 不接受多个参数（第一种写法是静态错误），也没有 Python 那样的 `%` 格式化运算符（第三种同样是静态错误）。字符串拼接 `+` 会自动把 `double` 转成文本，简单直接。第四种写法也能编译并打印同样的结果，但写法迂回，不如直接拼接清晰。
 
 </details>
 
@@ -184,8 +182,8 @@ celsius = (fahrenheit - 32) * 5 / 9
 我们在 6.031 中使用快照图，原因如下：
 
 - 通过图片相互交流（课堂上和团队会议上）。
-- 用来阐明一些概念：原始类型与对象类型、不可变的值与不可重赋值的引用、指针别名（pointer aliasing）、栈与堆、抽象与具体表示。
-- 为后续课程中更丰富的设计记法铺路。例如，快照图可以推广为 6.170 课程中的对象模型（object model）。
+- 用来阐明一些概念：原始类型与对象类型、不可变的值与不可重赋值的引用、指针别名、栈与堆、抽象与具体表示。
+- 为后续课程中更丰富的设计记法铺路。例如，快照图可以推广为 6.170 课程中的对象模型。
 
 尽管本课程中的图都以 Java 为例，这套记法适用于任何现代编程语言，例如 Python、JavaScript、C++、Ruby。
 
@@ -206,7 +204,7 @@ double x = 3.5;
 BigInteger val = new BigInteger("1234567890");
 ```
 
-快照图的语法刻意保持灵活，不必总是展示所有细节。这样我们可以画简单的图，聚焦于想讨论的程序状态的特定方面。
+快照图的语法刻意保持灵活，不必总是展示所有细节。这样我们可以画简单的图，聚焦于程序状态中想要讨论的特定方面。
 
 例如，下图中展示一个字符串变量的几种画法，在快照图里都是合理的：
 
@@ -232,7 +230,7 @@ Point pt = new Point(5, -3);
 
 **原始类型与对象**
 
-下面的哪些是 Java 的原始类型？选出所有适用的选项。
+下面哪些是 Java 的原始类型？选出所有适用的选项。
 
 - BigInteger
 - char
@@ -294,7 +292,7 @@ sb.append("b");
 
 #### 不可重赋值的引用
 
-Java 还为引用提供了一种不可变性：只赋值一次、之后不再重新赋值的变量。要让一个引用**不可重赋值**（unreassignable），声明时使用关键字 `final`：
+Java 还为引用提供了一种不可变性：只赋值一次、之后不再重新赋值的变量。要让一个引用**不可重赋值**，声明时使用关键字 `final`：
 
 ![快照图：不可重赋值的引用画成双线箭头](assets/02-basic-java/final-variable.svg)
 
@@ -308,7 +306,7 @@ final int n = 5;
 
 ![快照图：final 字段与可重赋值字段](assets/02-basic-java/final-and-reassignable-fields.svg)
 
-注意，我们可以让一个**不可重赋值的引用**指向一个**可变的值**：即使始终指向同一个对象，这个对象的值也可以改变：
+注意，我们可以让一个**不可重赋值的引用**指向一个**可变的值**。即使引用始终指向同一个对象，这个对象的值也可以改变：
 
 ![快照图：指向可变 StringBuilder 值的不可重赋值引用](assets/02-basic-java/mutation-through-final.svg)
 
@@ -317,7 +315,7 @@ final StringBuilder sb = new StringBuilder("a");
 sb.append("b");
 ```
 
-我们也可以让一个**可重赋值的引用**（reassignable reference）指向一个**不可变的值**：变量之所以能「变」，是因为它可以改指另一个对象：
+我们也可以让一个**可重赋值的引用**指向一个**不可变的值**：变量之所以能「变」，是因为它可以改指另一个对象：
 
 ![快照图：指向不可变 String 值的可重赋值引用](assets/02-basic-java/reassignment-of-immutable.svg)
 
@@ -332,7 +330,7 @@ s = "ab";
 
 **重新赋值与修改**
 
-下面这个函数对参数既做了修改、又做了重新赋值：
+下面这个函数既修改参数，又对参数重新赋值：
 
 ```java
 void f(String s, StringBuilder sb) {
@@ -372,12 +370,12 @@ Java 按值传递参数：`f` 内部的 `s` 只是 `t` 的一份引用拷贝。`
 
 ## == 与 equals()
 
-Java 有两种不同的值相等测试方式，用哪一种取决于值是原始值还是对象：
+Java 测试值是否相等有两种不同的方式，用哪一种取决于值是原始值还是对象：
 
 - `==` 运算符比较原始类型的值。例如，`5 == 5` 返回 true，`'a' == 'a'` 也是。
 - `.equals()` 方法比较对象的值。例如，`"abc".equals("abc")` 返回 true。
 
-Python 不区分原始值和对象值，两种用途都用 `==`。这容易在 Java 里造成混淆和错误——为要比较的类型用错了相等测试方式。
+Python 不区分原始值和对象值，两种用途都用 `==`。这容易在 Java 里造成混淆和错误：对要比较的类型用错了相等测试方式。
 
 幸运的是，对原始类型误用 `equals()` 很容易被发现：`5.equals(5)` 会产生静态错误，因为 Java 不允许在原始类型上调用任何方法。
 
@@ -404,7 +402,7 @@ Python 不区分原始值和对象值，两种用途都用 `==`。这容易在 J
 
 #### 阅读练习
 
-**哪个是哪个（Which is which）**
+**哪个是哪个**
 
 下面是一个接收多个参数的函数 `f`：
 
@@ -433,7 +431,7 @@ void f(String s1, String s2, int i1, int i2, char c1, char c2)
 
 </details>
 
-**优化掩盖了 bug（Optimization hides a bug）**
+**优化掩盖了 bug**
 
 假设你有这样的代码：
 
@@ -453,7 +451,7 @@ if (s == t) { ... }
 <details>
 <summary>答案</summary>
 
-「可能返回 true」这条是对的。Java 编译器可能对内容相同的字符串字面量做驻留（interning），让 `s` 和 `t` 复用同一个 `String` 对象，此时 `s == t` 恰好为 true。这恰恰掩盖了 bug：对对象用 `==` 本来就是错误的相等测试方式，只是碰巧「能工作」；一旦换一种构造字符串的方式，比较就会悄悄失效。
+「可能返回 true」这条是对的。Java 编译器可能会驻留内容相同的字符串字面量，让 `s` 和 `t` 复用同一个 `String` 对象，此时 `s == t` 恰好为 true。这恰恰掩盖了 bug：对对象用 `==` 本来就是错误的相等测试方式，只是碰巧「能工作」；一旦换一种构造字符串的方式，比较就会悄悄失效。
 
 </details>
 
@@ -461,7 +459,7 @@ if (s == t) { ... }
 
 ### List、Set 与 Map
 
-**Java 的 `List` 与 Python 的 list 相似。**`List` 包含零个或多个对象组成的有序集合，同一个对象可以出现多次。我们可以向 `List` 添加元素、从中移除元素，`List` 会随之伸缩以容纳其内容。
+**Java 的 `List` 与 Python 的 list 相似。**`List` 是有序集合，包含零个或多个对象，同一个对象可以出现多次。我们可以向 `List` 添加元素、从中移除元素，`List` 会随之伸缩以容纳其内容。
 
 `List` 的常用操作举例：
 
@@ -478,7 +476,7 @@ if (s == t) { ... }
 
 这个 `cities` 列表可以表示一段从 Boston 到 Bogotá 再到 Barcelona 的旅程。
 
-**`Map` 与 Python 的字典（dictionary）相似。**在 Python 中，映射的**键**（key）必须是可哈希（hashable）的。Java 也有类似的要求，等我们讨论 Java 对象之间的相等性如何工作时再展开。
+**`Map` 与 Python 的字典相似。**在 Python 中，映射的**键**必须是可哈希的。Java 也有类似的要求，等我们讨论 Java 对象之间的相等性如何工作时再展开。
 
 `Map` 的常用操作举例：
 
@@ -495,7 +493,7 @@ if (s == t) { ... }
 
 这个 `turtles` 映射把 `Turtle` 对象关联到 `String` 键上：Bob、Buckminster 和 Buster。
 
-**`Set` 是零个或多个互不相同的对象构成的无序集合。**像数学上的集合或 Python 的 set 一样——而与 `List` 不同——一个对象不能在集合中出现多次，要么在集合里，要么不在。与映射的键一样，Python set 中的对象必须可哈希，Java 也有类似的要求。
+**`Set` 是无序集合，由零个或多个互不相同的对象构成。**和数学上的集合或 Python 的 set 一样，而与 `List` 不同，一个对象不能在集合中出现多次：要么在集合里，要么不在。与映射的键一样，Python set 中的对象必须可哈希，Java 也有类似的要求。
 
 `Set` 的常用操作举例：
 
@@ -531,7 +529,7 @@ map = { "apple": 5, "banana": 7 }
 String[] arr = { "a", "b", "c" };
 ```
 
-但这创建的是数组（array），不是 `List`。我们可以用工具函数 [`List.of`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/List.html) 从参数创建一个 `List`：
+但这创建的是数组，不是 `List`。我们可以用工具函数 [`List.of`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/List.html) 从参数创建一个 `List`：
 
 ```java
 List.of("a", "b", "c");
@@ -558,9 +556,9 @@ Set<Integer> numbers;       // 一个由 Integer 组成的 Set
 Map<String,Turtle> turtles; // 一个以 String 为键、以 Turtle 为值的 Map
 ```
 
-由于泛型的工作方式，我们不能创建原始类型的集合。例如，`Set<int>` 是行不通的。不过，正如我们[之前看到的](https://web.mit.edu/6.031/www/sp21/classes/01-static-checking/#Integer_int)，`int` 有一个可用的 `Integer` 包装类型（例如 `Set<Integer> numbers`）。
+受泛型工作方式的限制，我们不能创建原始类型的集合。例如，`Set<int>` 是行不通的。不过，正如我们[之前看到的](https://web.mit.edu/6.031/www/sp21/classes/01-static-checking/#Integer_int)，`int` 有一个可用的 `Integer` 包装类型（例如 `Set<Integer> numbers`）。
 
-为了让这些包装类型的集合更好用，Java 会做一些自动转换。如果我们声明了 `List<Integer> sequence`，下面这段代码可以工作：
+为了让这些包装类型的集合更好用，Java 会自动完成一些类型转换。如果我们声明了 `List<Integer> sequence`，下面这段代码可以工作：
 
 ```java
 sequence.add(5);              // 把 5 包装成 Integer 对象，追加到序列末尾
@@ -571,7 +569,7 @@ int second = sequence.get(1); // 取出第二个 Integer 元素，拆包成 int
 
 很快我们就会看到，Java 帮助我们把类型的**规格说明**（它做什么？）与**实现**（代码是什么？）区分开来。
 
-`List`、`Set` 和 `Map` 都是**接口**：它们定义了相应类型如何运作，但不提供实现代码。这有不少好处，其中一种潜在的好处是：我们这些类型的使用者，可以在不同场合选用不同的实现。
+`List`、`Set` 和 `Map` 都是**接口**：它们定义了相应类型如何运作，但不提供实现代码。这有不少好处，其中一种潜在的好处是：作为这些类型的使用者，我们可以在不同场合选用不同的实现。
 
 下面是创建真正的 `List` 的方式：
 
@@ -580,7 +578,7 @@ List<String> firstNames = new ArrayList<String>();
 List<String> lastNames = new LinkedList<String>();
 ```
 
-如果赋值号两边的泛型类型参数相同，Java 能推断出意图，帮我们省些打字：
+如果赋值号两边的泛型类型参数相同，Java 能推断出类型，帮我们省去一些重复输入：
 
 ```java
 List<String> firstNames = new ArrayList<>();
@@ -591,7 +589,7 @@ List<String> lastNames = new LinkedList<>();
 
 遗憾的是，这种选择能力也是一种负担：我们从不在意 Python 列表内部如何工作，为什么要在意 Java 列表是 `ArrayList` 还是 `LinkedList`？既然唯一的差别是性能，在 6.031 中我们就不去在意。
 
-拿不准时，用 `ArrayList`。
+不确定时，用 `ArrayList`。
 
 如果你想初始化一个 `ArrayList` 或 `LinkedList`，可以把另一个集合作为参数传给它：
 
@@ -610,7 +608,7 @@ List<String> lastNames = new ArrayList<>(Set.of("Duck"));
 Set<Integer> numbers = new HashSet<>();
 ```
 
-Java 还通过 [`TreeSet`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/TreeSet.html) 实现提供了[有序集合](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/SortedSet.html)（sorted set）。
+Java 还通过 [`TreeSet`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/TreeSet.html) 实现提供了[有序集合](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/SortedSet.html)。
 
 而创建 `Map` 的默认选择是 [`HashMap`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/HashMap.html)：
 
@@ -628,7 +626,7 @@ Set<Integer> numbers       = new HashSet<>();
 Map<String,Turtle> turtles = new HashMap<>();
 ```
 
-一个非常常见的任务是遍历我们的 cities、numbers、turtles 等等。
+一个非常常见的任务是遍历 cities、numbers、turtles 这样的集合。
 
 在 Python 中：
 
@@ -657,7 +655,7 @@ for (int num : numbers) {
 }
 ```
 
-注意上面第二个例子：尽管 `numbers` 是 `List<Integer>`，我们声明的却是 `int num` 而不是 `Integer num`。这是因为 Java 本来就会在 `int` 和 `Integer` 之间自动转换，而且在任何可能的地方，使用更简单的原始类型 `int` 都优于 `Integer` 包装对象。例如，`int` 的相等比较更简单、更不易出错，参见前文「== 与 equals()」。
+注意上面第二个例子：尽管 `numbers` 是 `List<Integer>`，我们声明的却是 `int num` 而不是 `Integer num`。这是因为 Java 本来就会在 `int` 和 `Integer` 之间自动转换，而且只要可能，就应使用更简单的原始类型 `int`，而不是 `Integer` 包装对象。例如，`int` 的相等比较更简单、更不易出错，参见前文「== 与 equals()」。
 
 我们不能这样遍历 `Map` 本身，但可以像 Python 中那样遍历它的键：
 
@@ -694,7 +692,7 @@ for (int ii = 0; ii < cities.size(); ii++) {
 
 **集合**
 
-用 `List` 代替数组，改写下面的变量声明。这里只声明变量，不用任何值初始化。
+用 `List` 代替数组，改写下面的变量声明。这里只声明变量，不做初始化。
 
 `String[] names;`
 
@@ -772,7 +770,7 @@ for (double treasure : treasures.values()) {
 - 罗盘的方位：北、南、东、西
 - 可用的颜色：黑、灰、红、……
 
-当值的集合小而有限时，把这些值全都定义为命名常量是合理的。Java 把它称为**枚举**（enumeration），并用 `enum` 结构来表达。
+当值的集合小而有限时，把这些值全都定义为命名常量是合理的。Java 把它称为**枚举**，并用 `enum` 结构来表达。
 
 ```java
 public enum Month { 
@@ -822,14 +820,14 @@ PenColor drawingColor = PenColor.REd; // 枚举值拼错时是静态错误
 API 的全称是应用编程接口（application programming interface）。如果你想编写一个与 Facebook 通信的应用，Facebook 会发布 API（实际上不止一个，面向不同的语言和框架）供你编程使用。Java API 是一组庞大而通用的工具，几乎可以用来编写任何程序。
 
 - **[`java.lang.String`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/lang/String.html)** 是 `String` 的全名。只要写出双引号括起来的字符串字面量，我们就能创建 `String` 类型的对象。
-- **[`java.lang.Integer`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/lang/Integer.html)** 以及其他原始类型的包装类。在大多数情况下，Java 会在原始类型与包装（或称「装箱 boxed」）类型之间自动转换。
+- **[`java.lang.Integer`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/lang/Integer.html)** 以及其他原始类型的包装类。在大多数情况下，Java 会在原始类型与对应的装箱类型之间自动转换。
 - **[`java.util.List`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/List.html)** 类似 Python 的列表，但 Python 的列表是语言的一部分，而 Java 的 `List` 是用……Java 实现的！
 - **[`java.util.Map`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/Map.html)** 类似 Python 的字典。
 - **[`java.io.File`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/io/File.html)** 表示磁盘上的一个文件。看看 `File` 提供的方法：我们可以测试文件是否可读、删除文件、查看文件最后的修改时间……
 - **[`java.io.FileReader`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/io/FileReader.html)** 让我们能读取文本文件。
 - **[`java.io.BufferedReader`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/io/BufferedReader.html)** 让我们能高效地读入文本，还提供了一个非常有用的功能：一次读入一整行。
 
-我们来仔细看看 [`BufferedReader`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/io/BufferedReader.html) 的文档。这里有很多东西涉及我们尚未讨论的 Java 特性！别慌，专注于下面**加粗**的部分。
+我们来仔细看看 [`BufferedReader`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/io/BufferedReader.html) 的文档。这里有很多东西涉及我们尚未讨论的 Java 特性！不必慌张，专注于下面**加粗**的部分即可。
 
 ![BufferedReader 文档页面](assets/02-basic-java/bufferedreader-1.png)
 
@@ -839,7 +837,7 @@ API 的全称是应用编程接口（application programming interface）。如�
 
 接下来是直接子类（direct subclass）；对接口来说，则是实现它的类。这能帮我们发现，例如，[`HashMap`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/HashMap.html) 是 [`Map`](http://docs.oracle.com/en/java/javase/15/docs/api/java.base/java/util/Map.html) 的一种实现。
 
-再往下是**类的描述**。这些描述有时有点晦涩，但**要理解一个类，首先应读的就是这里**。
+再往下是**类的描述**。这些描述有时略显晦涩，但**要理解一个类，首先应读的就是这里**。
 
 ![BufferedReader 文档中的类描述](assets/02-basic-java/bufferedreader-2.png)
 
@@ -853,7 +851,7 @@ API 的全称是应用编程接口（application programming interface）。如�
 
 每个详细描述包括：
 
-- **方法签名**（method signature）：包括返回类型、方法名和参数，还有异常（exception）。目前只需知道，异常通常表示方法可能遇到的错误。
+- **方法签名**：包括返回类型、方法名和参数，还有异常。目前只需知道，异常通常表示方法可能遇到的错误。
 - 完整的**描述**。
 - **参数**：对各个方法参数的说明。
 - 方法**返回值**的描述。
@@ -926,7 +924,7 @@ result = translations.replace("green", "verde", "ahdar");
 
 到这里，你应当已经完成了上面所有的阅读练习。完成阅读练习能帮助你准备每次课开始时的 nanoquiz（课堂小测验）。要查看阅读练习的完成情况，请访问 Omnivore 上的 [classes/02-basic-java](https://omni.mit.edu/6.031/sp21/user/classes/02-basic-java)。练习必须在课前一晚美东时间 22:00 之前提交。
 
-到这里，你还应当完成下图所示的 Java Tutor 关卡。Java Tutor 练习同样在课前一晚美东时间 22:00 截止。
+此外，下图所示的 Java Tutor 关卡也应当完成。Java Tutor 练习同样在课前一晚美东时间 22:00 截止。
 
 ![Java Tutor 关卡](assets/02-basic-java/small-eclipse-window.png)
 
@@ -934,4 +932,4 @@ result = translations.replace("green", "verde", "ahdar");
 
 ## 更多练习
 
-如果你想对本篇阅读材料涵盖的概念做更多练习，可以访问[题库](https://qable.mit.edu:8001/practice.html#Basic%20Java)。题库中的题目由往届学生和教师编写，仅供复习使用——做题不会影响你的课程成绩。
+如果你想就本篇阅读材料涵盖的概念做更多练习，可以访问[题库](https://qable.mit.edu:8001/practice.html#Basic%20Java)。题库中的题目由往届学生和教师编写，仅供复习使用，做题不会影响你的课程成绩。

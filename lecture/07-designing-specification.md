@@ -1,4 +1,4 @@
-# Reading 7: Designing Specifications
+# [Reading 7: 设计规格说明](https://web.mit.edu/6.031/www/sp21/classes/07-designing-specs/)
 
 You may want to read through this reading first, especially the section [About Access Control](https://web.mit.edu/6.031/www/sp21/classes/07-designing-specs/#about_access_control).
 

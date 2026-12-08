@@ -1,4 +1,4 @@
-# [Reading 6: Specifications](https://web.mit.edu/6.031/www/sp21/classes/06-specifications/)
+# [Reading 6: 规格说明](https://web.mit.edu/6.031/www/sp21/classes/06-specifications/)
 
 **Software in 6.031**
 
