@@ -14,6 +14,7 @@
   * [Testing 思考题](lecture/testing-阅读题.md)
   * [版本控制副本1](lecture/版本控制副本1.md)
 * [problem-set](problem-set/README.md)
+  * [6.005 课程通用信息与常见问题](problem-set/课程通用信息.md)
   * [问题集 0：Turtle Graphics 官方规格](problem-set/ps0/README.md)
   * [问题集 0 解题笔记](problem-set/ps0/我的笔记.md)
   * [问题集 1：Tweet Tweet 官方规格](problem-set/ps1/README.md)

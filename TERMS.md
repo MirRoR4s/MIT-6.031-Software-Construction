@@ -111,6 +111,10 @@
 | follow / follower | 关注 / 关注者 |
 | social network | 社交网络 |
 | triadic closure | 三元闭包 |
+| nanoquiz | 课堂小测验 |
+| problem set (pset) | 问题集 |
+| teaching assistant (TA) | 助教 |
+| lab assistant (LA) | 学习助理 |
 | static checking | 静态检查 |
 | dynamic checking | 动态检查 |
 | strong typing | 强类型 |
