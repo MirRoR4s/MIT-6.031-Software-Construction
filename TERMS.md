@@ -144,6 +144,16 @@
 | firewall | 防火墙 |
 | decoupling | 解耦 |
 | contract | 合同 |
+| invariant | 不变量 |
+| changeset | 变更集 |
+| starter code | 起始代码 |
+| slack day | 缓冲日 |
+| group project | 小组项目 |
+| write-up | 书面解答 |
+| boilerplate | 样板代码 |
+| hackathon | 黑客马拉松 |
+| Contributor License Agreement (CLA) | 贡献者许可协议 |
+| Bloom's Taxonomy | 布卢姆分类法 |
 
 ## 如何追加新术语
 
